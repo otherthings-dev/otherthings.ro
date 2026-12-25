@@ -69,7 +69,7 @@ main{position:relative}@media(min-width:900px){#panou{position:absolute;top:clam
 <script>
 // paleta salvată se pune înainte de primul desen, ca pagina să nu clipească la încărcare
 // g = fundal, i = text și „+”, o = „o”, s = stilul cu scenă proprie, n = numele din statistici
-const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B", "n": "graphite"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8", "n": "raspberry"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55", "n": "mint"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal", "n": "terminal"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360", "n": "navy"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF", "n": "peach"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B", "n": "dark green"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "ploaie", "n": "osaka jade rain"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E", "n": "lilac"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF", "n": "black"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F", "n": "orange"}, {"g": "#0B1320", "i": "#DCE6EA", "o": "#FF6B2C", "s": "houston", "n": "houston"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627", "n": "petrol"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B", "n": "warm white"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A", "n": "violet"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka", "n": "osaka jade city"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B", "n": "lemon"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3", "n": "burgundy"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C", "n": "sky"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D", "n": "blue"}];
+const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B", "n": "graphite"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8", "n": "raspberry"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55", "n": "mint"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal", "n": "terminal"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360", "n": "navy"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF", "n": "peach"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B", "n": "dark green"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E", "n": "lilac"}, {"g": "#0B1320", "i": "#DCE6EA", "o": "#FF6B2C", "s": "houston", "n": "houston"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF", "n": "black"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F", "n": "orange"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627", "n": "petrol"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B", "n": "warm white"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka", "n": "osaka jade"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A", "n": "violet"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B", "n": "lemon"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3", "n": "burgundy"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C", "n": "sky"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D", "n": "blue"}];
 let n=0;
 const set=(k,v)=>document.documentElement.style.setProperty('--'+k,v);
 const ground=c=>{set('g',c);document.querySelector('meta[name=theme-color]').content=c};
@@ -121,7 +121,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&read()!==v)location.reload()});
 <script>
 {
 const o=document.getElementById('o'),p=document.getElementById('p');
-// ── Stilurile cu scenă proprie: Terminal, Osaka Jade (ploaie și oraș), Houston. Fiecare are paleta, fundalul și animația lui.
+// ── Stilurile cu scenă proprie: Terminal, Osaka Jade, Houston. Fiecare are paleta, fundalul și animația lui.
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const MONO='ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -193,7 +193,6 @@ const signature={
     });
   },
 };
-signature.ploaie=signature.osaka;
 // ── Animațiile lui „+”: un tap pe „+” pornește alta de fiecare dată, în paleta curentă
 const $=id=>document.getElementById(id);
 let live=[];
@@ -210,13 +209,6 @@ const moves={
     seq.forEach((d,i)=>go('b'+d,[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.7},{opacity:0}],{duration:s,delay:i*s,easing:'linear'}));
     go('o',[T('translate(0px,0px)'),...seq.flatMap((d,i)=>{const t=T(`translate(${DIR[d][0]*80}px,${DIR[d][1]*80}px)`);
      return[{...t,offset:(i*s+130)/n},{...t,offset:(i*s+240)/n}]}),T('translate(0px,0px)')],{duration:n,easing:'linear'});
-   
-  },
-  // „o” trece prin spatele lui „+”, apoi revin
-  swap(){
-    const e={duration:1500,easing:'ease-in-out'};
-    go('o',[T('translate(0px,0px)','scale(1)'),{...T('translate(410px,0px)','scale(.62)'),offset:.18},{...T('translate(820px,0px)','scale(1)'),offset:.36},{...T('translate(820px,0px)','scale(1)'),offset:.62},{...T('translate(410px,0px)','scale(.62)'),offset:.81},T('translate(0px,0px)','scale(1)')],{...e,easing:'linear'});
-    go('p',[T('translate(0px,0px)','rotate(0deg)'),{...T('translate(-820px,0px)','rotate(-90deg)'),offset:.36},{...T('translate(-820px,0px)','rotate(-90deg)'),offset:.62},T('translate(0px,0px)','rotate(0deg)')],{...e,easing:'linear'});
    
   },
   // „o” își ia avânt, lovește „+” și îl întoarce
@@ -238,13 +230,6 @@ const moves={
     go('o',[{strokeDasharray:'1 1',strokeDashoffset:1,...T('rotate(-90deg)')},{strokeDasharray:'1 1',strokeDashoffset:0,...T('rotate(-90deg)')}],{duration:620,easing:'ease-in-out'});
     go('h',[T('scaleX(0)'),T('scaleX(1)')],{duration:340,delay:430,fill:'backwards',easing:'ease-out'});
     go('v',[T('scaleY(0)'),T('scaleY(1)')],{duration:340,delay:680,fill:'backwards',easing:'ease-out'});
-   
-  },
-  // „+” se strânge în „−” și revine, odată cu apăsarea lui „o”
-  minus(){
-    for(const i of['h','v'])go(i,[{opacity:1},{opacity:1}],900);go('p',[{opacity:0},{opacity:0}],900); // barele țin locul semnului
-    go('o',[T('scale(1)'),{...T('scale(.83)'),offset:.25},{...T('scale(.83)'),offset:.6},T('scale(1)')],{duration:900,easing:'ease-in-out'});
-    go('v',[T('scaleY(1)'),{...T('scaleY(.343)'),offset:.3},{...T('scaleY(.343)'),offset:.6},T('scaleY(1)')],{duration:900,easing:'ease-in-out'});
    
   },
   // semnul se desface în particule fine, plutește și se reasamblează
@@ -292,52 +277,6 @@ const moves={
     });
    
   },
-  // semnul se scurge în jos și cade la loc, coloană cu coloană
-  rain(){
-    const q=20,[a,b]=cells(q),col={},seed=l=>l.map(([x,y])=>[x,y,col[x]??=Math.random()*.2,(1-y/H)*.1]),A=seed(a),B=seed(b);
-    paintOn(2300,(x,t,co,cp)=>{
-      const put=(l,c)=>{x.fillStyle=c;x.beginPath();for(const[px,py,d,e]of l){
-        const f=Math.max(0,(t-.04-d-(.1-e))/.2),g=Math.max(0,1-Math.max(0,t-.42-d-e)/.24);let dy,v;
-        if(t<.42+d+e){if(f>=1)continue;dy=f*f*620;v=f}else{dy=-g*g*720;v=g}
-        const w=(q+.6)*(1-v*.6),h=(q+.6)*(1+v*3.2),yy=py+dy;if(yy>H+260||yy<-280)continue;x.rect(px-w/2,yy-h/2,w,h)}x.fill()};
-      put(A,co);put(B,cp);
-    });
-   
-  },
-  // o undă trece prin semn și îl transformă în puncte, ca la tipar
-  halftone(){
-    const q=28,[a,b]=cells(q);
-    paintOn(2200,(x,t,co,cp)=>{
-      const on=io((t-.03)/.12)*(1-io((t-.84)/.12));
-      const put=(l,c)=>{x.fillStyle=c;x.beginPath();for(const[px,py]of l){
-        const d=Math.hypot(px-350,py-350)/900,w=.5+.5*Math.cos((d*1.6-t*2.6)*6.283),r=q*(.74-on*(.6-.42*w));x.moveTo(px+r,py);x.arc(px,py,r,0,6.284)}x.fill()};
-      put(a,co);put(b,cp);
-    });
-   
-  },
-  // semnul capătă grosime și se întoarce o dată în spațiu
-  volume(){
-    const q=20,[a,b]=cells(q),L=[-66,-44,-22,0,22,44,66];
-    paintOn(2400,(x,t,co,cp)=>{
-      const base=x.globalAlpha,e=io((t-.05)/.9),g=e*6.2832,c=Math.cos(g),s=Math.sin(g),dep=Math.sin(Math.min(1,e)*3.1416);
-      const grp=[[a,co,-410],[b,cp,410]].sort((m,n)=>(-n[2]*s)-(-m[2]*s));
-      for(const[l,colr]of grp){
-        const zs=c>=0?[...L].reverse():L;
-        zs.forEach((z0,i)=>{const z=z0*dep;x.globalAlpha=base*(i===zs.length-1?1:.42);x.fillStyle=colr;x.beginPath();
-          for(const[px,py]of l){const dx=px-760,Z=-dx*s+z*c,p=2600/(2600+Z),w=(q+.8)*Math.max(Math.abs(c),.22)*p,h=(q+.8)*p;x.rect(760+(dx*c+z*s)*p-w/2,350+(py-350)*p-h/2,w,h)}x.fill()});
-      }
-    });
-   
-  },
-  // semnul se stinge și revine în trepte, ca blocurile din modul text
-  blocks(){
-    const q=12.5,M=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],seed=l=>l.map(([x,y])=>{const i=Math.floor(x/q),j=Math.floor(y/q);return[x,y,(M[(j%4)*4+i%4]+.5)/16,((i>>2)*37+(j>>2)*61)%17/17]}),[a,b]=cells(q),A=seed(a),B=seed(b);
-    paintOn(2000,(x,t,co,cp)=>{
-      const at=([px,py,m,c])=>{const s=px/W*.2+c*.12,f=t<.5?1-(t-.06-s*.7)/.2:(t-.5-s*.7)/.2,l=Math.round(Math.min(1,Math.max(0,f))*4)/4;return[px,py,l>m?q+.5:0]};
-      dots(x,A,co,at);dots(x,B,cp,at);
-    });
-   
-  },
   // semnul se retrage într-o linie subțire, apoi se umple la loc
   outline(){
     paintOn(2400,(x,t,co,cp)=>{
@@ -356,7 +295,7 @@ const nextMove=()=>{
   if(!bag.length){bag=Object.keys(moves).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);if(bag.at(-1)===lastMove)bag.unshift(bag.pop())}
   return lastMove=bag.pop();
 };
-// ── Osaka Jade, orașul: în ceață, pe trei planuri, cu trafic aerian și ploaie fină
+// ── Osaka Jade: oraș în ceață, pe trei planuri, cu trafic aerian și ploaie fină
 const city=(()=>{
   const c=el('canvas'),x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),J='45,213,183',hue=[J,J,'80,148,117','193,196,151','255,83,69'];
   let id,off,on=false,w,h,d,key,planes,puff,rain,fog,cars,glow,last;
@@ -399,29 +338,10 @@ const city=(()=>{
     if(v){document.body.prepend(c);size();last=0;if(calm.matches)draw(1,0);else id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1)}
     else{c.style.opacity=0;if(!calm.matches)id=requestAnimationFrame(step);off=setTimeout(()=>{cancelAnimationFrame(id);c.remove()},750)}};
 })();
-// ── Osaka Jade, ploaia: reflexii de neon pe asfaltul ud
-const wet=(()=>{
-  const c=el('canvas'),x=c.getContext('2d');let id,on=false,w,h,bars,rain,last;
-  c.className='fundal';c.setAttribute('aria-hidden',true);
-  const R=(a,b)=>a+Math.random()*(b-a),hue=['45,213,183','45,213,183','80,148,117','193,196,151','255,83,69'];
-  const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight;const n=Math.round(Math.max(9,Math.min(26,w/48)));
-    bars=Array.from({length:n},(_,i)=>({x:(i+R(.1,.9))*w/n,w:R(5,Math.min(46,w/14)),h:R(.16,.5)*h,c:hue[Math.random()*(i%4?4:5)|0],a:R(.1,.26),p:R(0,6),s:R(.4,1.5)}));
-    rain=Array.from({length:Math.round(Math.min(130,w*h/7500))},()=>({x:R(0,w),y:R(0,h),l:R(14,46),v:R(9,19),a:R(.08,.3)}))};
-  const draw=(t,dt)=>{x.clearRect(0,0,w,h);
-    for(const b of bars){const a=b.a*(.72+.28*Math.sin(t*b.s+b.p)),g=x.createLinearGradient(0,h,0,h-b.h);g.addColorStop(0,`rgba(${b.c},${a})`);g.addColorStop(.35,`rgba(${b.c},${a*.55})`);g.addColorStop(1,`rgba(${b.c},0)`);x.fillStyle=g;
-      for(let y=h-b.h;y<h;y+=7){const d=(y-(h-b.h))/b.h,o=(Math.sin(y*.21+t*2*b.s+b.p)+Math.sin(y*.57-t*3*b.s))*b.w*.09*d;x.fillRect(b.x-b.w/2+o,y,b.w*(.55+.45*d),5)}}
-    for(const r of rain){r.y+=r.v*dt;if(r.y>h){r.y=-r.l;r.x=R(0,w)}x.fillStyle=`rgba(140,211,203,${r.a})`;x.fillRect(r.x,r.y,1,r.l)}};
-  const step=n=>{const dt=Math.min(3,(n-(last||n))/16.7);last=n;draw(n/1000,dt);id=requestAnimationFrame(step)};
-  let off;addEventListener('resize',()=>{if(on&&(innerWidth!==w||Math.abs(innerHeight-h)>120)){size();draw(1,0)}});
-  return v=>{if(v===on)return;on=v;clearTimeout(off);cancelAnimationFrame(id);
-    if(v){document.body.prepend(c);size();last=0;if(calm.matches)draw(1,0);else id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1)}
-    else{c.style.opacity=0;if(!calm.matches)id=requestAnimationFrame(step);off=setTimeout(()=>{cancelAnimationFrame(id);c.remove()},750)}};
-})();
 // uscatul (Natural Earth, 110m) pe o rețea de 6400 de puncte egal distribuite, câte un bit de punct
 const LAND='AACAhJAAEBICAkLAABkKIAdi7EDMHJl5M/Ft7r3dv7/y9v//ytrdeyt/f+WtvL2Vsfv3Vt7Oykq5OykzZ+Sk3JyQn3NzemZOyO2ZOTU/p+bm3Jyc23Nzem5Oz8m5OT0np+bmnJyak1Nze25Ozcm5OTU3p2Zk3Iyek1Mzak5OzOkYGTknJ2ZUjIyYUzNyYk5Ozak5OTGjJuRUjJiYU1Nyck5OyYkZMTUjJuT0jJiSURNiakZMyKgJMSWjp2TUnJiSUVNiSk5NyakpMSWnpuTUlJKSU1BiSkpJySkpJSWnpERUlJKSU1BqKkpJgSkpJQWlpFSUlJICU1JKCkpJoSEhJQWkpFAQkJICQ0JKCkhNoSEoNRWEpFAQkJoCQkBqCghJISEgNQWEohAQEJrCQlBKCAhFISEgBQWEoJAQEAJCQkAKKAhFISEgJBSEgJBQEAIKQkFIKggBZaEgJRSEgpJQEAKKQkBJKAgABaGgBBUEgJJUVAAKAkEBKAgABaGoABUEogJUUAAKAlEBKgpABaCoABQEoiJUVAAKQFEBKihEBaCgCBQQoiJQVAQKSEERKigGBeSgCBQQggJyUAwKSEEBKCAGBaSgCBQQggJQUAAKSEEBKCAEBaCgABwQggJQUAAKSEEBKCAERaCgCBSRggJQQACKQkEBKCAEBaCgCBSFggJQZACKQkERKCoBRaDICBSFgiJQRACKQBERKApBRaCICBSBIiJQFISKQBERKApBRaAICBWBIiJQFISKQBEQKAJFRKAICBWBIiBQBISIQBEQKAJFQKAICBGBIiBQBIyAQBEQIAJEQKAACAGBAiBAAAiAAAEQAgAEQIAAEAABAiAAAAiEAAEgAAAEQgAAEAAAAAAAAAgEAAAgAAAAQAAAEAAAAAAAAAgAAAAgAAAAAEAAAAAAAEAAAAAAAAAgAAAAgAAAAAAAAEAAAAAAAAAAAAAAgAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAEFICQkpISSkpLaWntfSUltbzc35ez+/5fb2/5/f3//8=';
 // ── Scenele: pornesc odată cu stilul și întorc funcția care le oprește
 const scene={
-  ploaie(){wet(true);return()=>wet(false)},
   osaka(){city(true);return()=>city(false)},
   terminal(p){
     const pre=el('pre'),all=['$ whoami','other things','','$ ls','apps/         games/','consulting/   infrastructure/','devices/','','$ make','building things...','','$ date --site','soon'].join('\n');p.append(pre);let i=0,id;
@@ -437,7 +357,7 @@ const scene={
    const P=palettes.find(q=>q.s==='houston'),I=P.i,O=P.o,D=Math.PI/180,raw=atob(LAND),pts=[],N=6400;
    const vec=(la,lo)=>[Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D),Math.cos(la*D)*Math.cos(lo*D)];
    for(let i=0;i<N;i++)if(raw.charCodeAt(i>>3)>>(i&7)&1){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=((i*137.50776405)%360)*D;pts.push([r*Math.sin(a),y,r*Math.cos(a)])}
-   const ST=[['BUCHAREST',44.4,26.1],['VIENNA',48.2,16.4],['AMSTERDAM',52.4,4.9],['LONDON',51.5,-.1],['NEW YORK',40.7,-74],['LOS ANGELES',34.1,-118.2],['SINGAPORE',1.35,103.8],['OSAKA',34.7,135.5]].map(([m,a,b])=>[m,vec(a,b),-1]);
+   const ST=[['BUCHAREST',44.4,26.1],['VIENNA',48.2,16.4],['AMSTERDAM',52.4,4.9],['LONDON',51.5,-.1],['NEW YORK',40.7,-74],['LOS ANGELES',34.1,-118.2],['SINGAPORE',1.35,103.8],['OSAKA',34.7,135.5],['SYDNEY',-33.9,151.2]].map(([m,a,b])=>[m,vec(a,b),-1]);
    let link,since=0,ct,st,w,h,d,R,X0,Y0,key,id,last=0,txt=0,t0,stars;
    const box=()=>[...document.querySelectorAll('.name,h2,.jos>*')].map(e=>e.getBoundingClientRect()).filter(q=>q.width).map(q=>[q.left-10,q.top-8,q.right+10,q.bottom+8]);
    const size=()=>{w=innerWidth;h=innerHeight;key=w+'x'+h;d=Math.min(devicePixelRatio||1,w<700?1.5:2);c.width=w*d;c.height=h*d;const m=w<700,tilt=m?.08:.13;ct=Math.cos(tilt);st=Math.sin(tilt);R=m?w*.78:Math.min(h*.66,w*.38);X0=m?w*.62:w*.72;Y0=h-R*.12;if(m){const q=document.querySelector('h2').getBoundingClientRect();Y0=R+Math.min(q.width?q.bottom+scrollY+R*.15:h,h-R*.62)} // pe telefon, globul răsare sub headline
