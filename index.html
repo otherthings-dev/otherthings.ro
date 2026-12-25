@@ -31,11 +31,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--g);wi
 body{margin:0;color:var(--i);font:500 17px/1.5 Lexend,Arial,sans-serif;transition:color .45s}
 main{min-height:100svh;max-width:1360px;margin:auto;padding:clamp(28px,5vw,72px) clamp(20px,5vw,72px);display:flex;flex-direction:column;gap:clamp(40px,7vh,88px)}
 svg{display:block;overflow:visible}
-#mark{display:block;width:min(100%,clamp(250px,40vw,560px));padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#mark:focus-visible,a:focus-visible{outline:4px solid var(--i);outline-offset:10px;border-radius:6px}
+#mark{display:block;width:min(100%,clamp(250px,40vw,560px));}
+#mark button{position:absolute;top:-6%;bottom:-6%;width:50%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#tap-o{left:0}#tap-plus{right:0}
+#mark:has(#tap-o:active) #o,#mark:has(#tap-plus:active) #p{scale:.92}
+#inel{fill:none;stroke:var(--o);stroke-width:26;opacity:0;transform-origin:350px 350px}#h,#v{fill:var(--i);opacity:0;transform-origin:1170px 350px}.b{fill:var(--o);opacity:0}
+#mark button:focus-visible,a:focus-visible{outline:4px solid var(--i);outline-offset:4px;border-radius:6px}
 #mark svg{width:100%;height:auto}
-#o{stroke:var(--o);transform-origin:350px 350px;transition:stroke .45s}
-#p{fill:var(--i);transform-origin:1170px 350px;transition:transform .5s cubic-bezier(.3,1.35,.5,1),fill .45s}
+#o{stroke:var(--o);transform-origin:350px 350px;transition:stroke .45s,scale .12s}
+#p{fill:var(--i);transform-origin:1170px 350px;transition:transform .5s cubic-bezier(.3,1.35,.5,1),fill .45s,scale .12s}
 .name{width:min(100%,clamp(270px,43vw,600px));height:auto;margin-top:clamp(18px,2.4vw,34px)}
 .name path{fill:var(--i);transition:fill .45s}
 h1{margin:0;position:relative}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -76,9 +80,10 @@ set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 <body>
 <main>
 <header>
-<button id="mark" type="button" aria-label="Change color palette">
-<svg viewBox="0 0 1520 700" aria-hidden="true"><circle id="o" cx="350" cy="350" r="235" fill="none" stroke-width="230"/><g id="p"><path transform="translate(820 0)" d="M230 40Q230 0 270 0H430Q470 0 470 40V230H660Q700 230 700 270V430Q700 470 660 470H470V660Q470 700 430 700H270Q230 700 230 660V470H40Q0 470 0 430V270Q0 230 40 230H230Z"/></g></svg>
-</button>
+<div id="mark">
+<svg viewBox="0 0 1520 700" aria-hidden="true"><circle id="inel" cx="350" cy="350" r="337"/><circle id="o" cx="350" cy="350" r="235" pathLength="1" fill="none" stroke-width="230"/><g id="p"><path transform="translate(820 0)" d="M230 40Q230 0 270 0H430Q470 0 470 40V230H660Q700 230 700 270V430Q700 470 660 470H470V660Q470 700 430 700H270Q230 700 230 660V470H40Q0 470 0 430V270Q0 230 40 230H230Z"/></g><path id="h" d="M820 270Q820 230 860 230H1480Q1520 230 1520 270V430Q1520 470 1480 470H860Q820 470 820 430Z"/><path id="v" d="M1050 40Q1050 0 1090 0H1250Q1290 0 1290 40V660Q1290 700 1250 700H1090Q1050 700 1050 660Z"/><path id="b0" class="b" d="M230 230V40Q230 0 270 0H430Q470 0 470 40V230Z" transform="translate(820 0) rotate(0 350 350)"/><path id="b1" class="b" d="M230 230V40Q230 0 270 0H430Q470 0 470 40V230Z" transform="translate(820 0) rotate(90 350 350)"/><path id="b2" class="b" d="M230 230V40Q230 0 270 0H430Q470 0 470 40V230Z" transform="translate(820 0) rotate(180 350 350)"/><path id="b3" class="b" d="M230 230V40Q230 0 270 0H430Q470 0 470 40V230Z" transform="translate(820 0) rotate(270 350 350)"/></svg>
+<button id="tap-o" type="button" aria-label="Change color palette"></button><button id="tap-plus" type="button" aria-label="Play animation"></button>
+</div>
 <h1><span class="sr">Other Things</span><svg class="name" viewBox="0 -790 5820 1010" aria-hidden="true"><path d="M321.2 10Q238.5 10 173.7 -25.8Q108.9 -61.6 71.6 -123.6Q34.3 -185.7 34.3 -265.9Q34.3 -346 71.6 -408.1Q108.9 -470.2 173.7 -506Q238.5 -541.7 321.2 -541.7Q403.5 -541.7 468 -506Q532.6 -470.2 569.6 -408.1Q606.6 -346 606.6 -265.9Q606.6 -185.7 569.6 -123.6Q532.6 -61.6 468 -25.8Q403.5 10 321.2 10ZM321.2 -127.6Q356.7 -127.6 384.8 -145.7Q412.9 -163.7 428.8 -195Q444.6 -226.4 444.2 -265.9Q444.6 -306.4 428.8 -337.7Q412.9 -369 384.8 -386.8Q356.7 -404.7 321.2 -404.7Q285.1 -404.7 256.8 -386.6Q228.5 -368.6 212.4 -337.3Q196.2 -306 196.7 -265.9Q196.2 -226.4 212.4 -195Q228.5 -163.7 256.8 -145.7Q285.1 -127.6 321.2 -127.6ZM725.6 0V-665.3H886V0ZM631.5 -390.6V-530.7H988.5V-390.6ZM1049.9 0V-740H1207.4V-422.7L1175 -410.7Q1185.6 -447.5 1214.3 -477Q1243 -506.5 1283 -524.1Q1323 -541.7 1366.8 -541.7Q1426.8 -541.7 1467.9 -517.4Q1509.1 -493 1529.9 -444.7Q1550.8 -396.4 1550.8 -325.7V0H1390.4V-313Q1390.4 -344.8 1381.2 -366Q1372.1 -387.1 1353.4 -397.5Q1334.7 -407.8 1308.1 -407Q1286.7 -407 1268.9 -400.3Q1251 -393.7 1238 -381.3Q1225 -368.9 1217.6 -353Q1210.3 -337.1 1210.3 -318V0H1130.6Q1103.2 0 1083 0Q1062.9 0 1049.9 0ZM1907.9 10Q1820 10 1754.9 -25.4Q1689.8 -60.7 1654 -122.2Q1618.3 -183.6 1618.3 -263.3Q1618.3 -324.2 1638.3 -375.2Q1658.3 -426.2 1694.3 -463.7Q1730.4 -501.2 1779.9 -521.7Q1829.4 -542.2 1888 -542.2Q1943.6 -542.2 1990.2 -522.1Q2036.7 -502 2070.7 -466Q2104.6 -430 2122.7 -380.9Q2140.8 -331.8 2139.2 -274L2138.2 -231.1H1714.9L1691.9 -320.6H2007.8L1990.6 -301.9V-322.4Q1989.3 -347.4 1975.7 -366.8Q1962.2 -386.2 1940.1 -397.1Q1918 -408.1 1890.3 -408.1Q1850.6 -408.1 1823.4 -392.5Q1796.2 -376.9 1782 -347.4Q1767.9 -318 1767.9 -275.5Q1767.9 -231.4 1786.6 -198.6Q1805.3 -165.9 1840.7 -147.9Q1876.1 -129.9 1925.4 -129.9Q1959.2 -129.9 1985.8 -139.8Q2012.4 -149.6 2042.8 -173.9L2118.3 -67.6Q2086.9 -40.7 2051.8 -23.8Q2016.7 -7 1980.5 1.5Q1944.3 10 1907.9 10ZM2210.9 0V-530.7H2363.1L2370 -358.3L2339.9 -391.4Q2352 -434 2379.4 -468.1Q2406.7 -502.3 2444.1 -522Q2481.5 -541.7 2523.1 -541.7Q2540.7 -541.7 2556.4 -539Q2572.2 -536.3 2584.7 -532.3L2541 -355.4Q2530.2 -361.6 2511.7 -366.5Q2493.1 -371.5 2472.8 -371.5Q2451 -371.5 2432.2 -363.8Q2413.5 -356.2 2400.1 -342Q2386.8 -327.8 2379.2 -308.8Q2371.7 -289.7 2371.7 -265.9V0ZM2969.6 0V-665.3H3130V0ZM2875.5 -390.6V-530.7H3232.5V-390.6ZM3293.9 0V-740H3451.4V-422.7L3419 -410.7Q3429.6 -447.5 3458.3 -477Q3487 -506.5 3527 -524.1Q3567 -541.7 3610.8 -541.7Q3670.8 -541.7 3711.9 -517.4Q3753.1 -493 3773.9 -444.7Q3794.8 -396.4 3794.8 -325.7V0H3634.4V-313Q3634.4 -344.8 3625.2 -366Q3616.1 -387.1 3597.4 -397.5Q3578.7 -407.8 3552.1 -407Q3530.7 -407 3512.9 -400.3Q3495 -393.7 3482 -381.3Q3469 -368.9 3461.6 -353Q3454.3 -337.1 3454.3 -318V0H3374.6Q3347.2 0 3327 0Q3306.9 0 3293.9 0ZM3907.8 0V-530.7H4068.2V0ZM3987.7 -635.8Q3942.6 -635.8 3917.4 -657.4Q3892.3 -679 3892.3 -718.6Q3892.3 -755.1 3917.9 -778.3Q3943.6 -801.4 3987.7 -801.4Q4032.7 -801.4 4057.9 -779.8Q4083.1 -758.2 4083.1 -718.6Q4083.1 -682.2 4057.4 -659Q4031.7 -635.8 3987.7 -635.8ZM4187.9 0V-530.7H4339.7L4345.4 -422.7L4313 -410.7Q4323.6 -447.5 4352.3 -477Q4381 -506.5 4421 -524.1Q4461 -541.7 4504.8 -541.7Q4564.8 -541.7 4605.9 -517.4Q4647.1 -493 4667.9 -444.7Q4688.8 -396.4 4688.8 -325.7V0H4528.4V-313Q4528.4 -344.8 4519.2 -366Q4510.1 -387.1 4491.4 -397.5Q4472.7 -407.8 4446.1 -407Q4424.7 -407 4406.9 -400.3Q4389 -393.7 4376 -381.3Q4363 -368.9 4355.6 -353Q4348.3 -337.1 4348.3 -318V0H4268.6Q4241.2 0 4221 0Q4200.9 0 4187.9 0ZM5035.9 230Q4970.7 230 4906.6 211.1Q4842.5 192.1 4802.2 161.8L4858 49.7Q4879.1 64.1 4904.4 74.7Q4929.7 85.4 4957.7 91Q4985.6 96.7 5015.2 96.7Q5065.6 96.7 5098 81.8Q5130.4 67 5146.3 36.6Q5162.1 6.2 5162.1 -40.1V-129L5192.6 -123.8Q5185.9 -91 5158.7 -64Q5131.5 -36.9 5091.1 -20.6Q5050.6 -4.4 5006.5 -4.4Q4933.8 -4.4 4877.6 -37.8Q4821.4 -71.3 4788.8 -130.5Q4756.3 -189.7 4756.3 -268.2Q4756.3 -348.3 4788.3 -409.8Q4820.4 -471.3 4876 -506.5Q4931.6 -541.7 5002.3 -541.7Q5032.3 -541.7 5059.8 -535.1Q5087.2 -528.5 5110.6 -516.7Q5134.1 -504.9 5152.5 -489.5Q5170.9 -474.1 5182.6 -456.1Q5194.3 -438.1 5197.9 -419.2L5165 -410.6L5171.3 -530.7H5323.1V-43.5Q5323.1 21.8 5303.5 72.6Q5283.8 123.4 5246.5 158.6Q5209.2 193.9 5156.1 211.9Q5102.9 230 5035.9 230ZM5040.5 -128.1Q5079.1 -128.1 5107.7 -145.3Q5136.2 -162.6 5151.4 -193.7Q5166.7 -224.8 5166.7 -267Q5166.7 -309.3 5151.2 -340.9Q5135.8 -372.5 5107.4 -389.7Q5079.1 -407 5040.5 -407Q5002.2 -407 4974.2 -389.5Q4946.2 -372 4930.7 -340.4Q4915.2 -308.8 4915.2 -267Q4915.2 -225.2 4930.7 -193.9Q4946.2 -162.6 4974.2 -145.3Q5002.2 -128.1 5040.5 -128.1ZM5611.4 10Q5533.4 10 5473.8 -15Q5414.2 -40 5378.6 -82.1L5476.2 -165.7Q5507.3 -134.7 5546.3 -120.4Q5585.2 -106 5620.4 -106Q5633.9 -106 5644.8 -108.8Q5655.7 -111.6 5663.1 -117.4Q5670.6 -123.2 5674.6 -130.9Q5678.6 -138.5 5678.6 -148.3Q5678.6 -168 5661.3 -178.8Q5651.9 -184.1 5631 -191.2Q5610.1 -198.2 5576.6 -206.7Q5529.5 -218.8 5495.1 -235.5Q5460.7 -252.2 5439 -273.9Q5418.8 -294.6 5408.1 -320.3Q5397.3 -345.9 5397.3 -377.5Q5397.3 -415.1 5414.4 -445.2Q5431.5 -475.3 5461.3 -496.9Q5491.1 -518.6 5529.4 -530.2Q5567.6 -541.7 5608.9 -541.7Q5652.8 -541.7 5692.7 -532Q5732.7 -522.3 5767.4 -504.2Q5802.1 -486 5828.9 -461.2L5744.6 -367.5Q5726.8 -383.6 5704.3 -397.2Q5681.8 -410.9 5657.9 -419.2Q5634 -427.5 5613.9 -427.5Q5598.6 -427.5 5587.1 -424.9Q5575.5 -422.3 5567.8 -416.9Q5560 -411.5 5556 -403.8Q5552 -396.1 5552 -386.3Q5552.4 -376.1 5557.7 -367.2Q5562.9 -358.3 5573.4 -352Q5583.3 -346.3 5605 -338.5Q5626.7 -330.6 5665.3 -320.3Q5712.4 -307.3 5746.1 -291Q5779.7 -274.6 5799.9 -252.9Q5816.4 -235.6 5824.4 -213.5Q5832.4 -191.4 5832.4 -164.9Q5832.4 -114.2 5803.5 -74.7Q5774.6 -35.2 5724.7 -12.6Q5674.8 10 5611.4 10Z"/></svg></h1>
 </header>
 <div id="panou" aria-hidden="true"></div>
@@ -100,8 +105,9 @@ const analytics=()=>{
   gtag('js',new Date());
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-NMBMHDHW';document.head.append(s);
 };
-// numără tap-urile pe logo, cu paleta sau stilul care apare
+// numără tap-urile: pe „o” cu paleta sau stilul care apare, pe „+” cu animația
 const countTap=palette=>{if(counting)gtag('event','logo_tap',{palette})};
+const countMove=animation=>{if(counting)gtag('event','animation_play',{animation})};
 {
 const box=document.getElementById('acord');
 const read=()=>{try{return localStorage.getItem('analytics')}catch{return null}};
@@ -188,6 +194,168 @@ const signature={
   },
 };
 signature.ploaie=signature.osaka;
+// ── Animațiile lui „+”: un tap pe „+” pornește alta de fiecare dată, în paleta curentă
+const $=id=>document.getElementById(id);
+let live=[];
+const go=(id,frames,o)=>{live.push($(id).animate(frames,{easing:'cubic-bezier(.3,1.1,.5,1)',...typeof o==='number'?{duration:o}:o}))};
+const reset=()=>{live.forEach(a=>a.cancel());live=[];halt()};
+const T=(...t)=>({transform:t.join(' ')});
+const DIR=[[0,-1],[1,0],[0,1],[-1,0]];
+const cells=q=>{const a=[],b=[];for(let y=q/2;y<H;y+=q)for(let x=q/2;x<W;x+=q){if(inO(x,y))a.push([x,y]);else if(inP(x,y))b.push([x,y])}return[a,b]};
+const dots=(x,list,color,at)=>{x.fillStyle=color;x.beginPath();for(let i=0;i<list.length;i++){const[a,b,s]=at(list[i],i);if(s>.5)x.rect(a-s/2,b-s/2,s,s)}x.fill()};
+const moves={
+  // brațele lui „+” se aprind pe rând, iar „o” se mișcă în direcția apăsată
+  directions(){
+    const a=Math.random()*4|0,seq=[a,(a+(Math.random()<.5?1:3))%4,(a+2)%4],s=360,n=seq.length*s+60;
+    seq.forEach((d,i)=>go('b'+d,[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.7},{opacity:0}],{duration:s,delay:i*s,easing:'linear'}));
+    go('o',[T('translate(0px,0px)'),...seq.flatMap((d,i)=>{const t=T(`translate(${DIR[d][0]*80}px,${DIR[d][1]*80}px)`);
+     return[{...t,offset:(i*s+130)/n},{...t,offset:(i*s+240)/n}]}),T('translate(0px,0px)')],{duration:n,easing:'linear'});
+   
+  },
+  // „o” trece prin spatele lui „+”, apoi revin
+  swap(){
+    const e={duration:1500,easing:'ease-in-out'};
+    go('o',[T('translate(0px,0px)','scale(1)'),{...T('translate(410px,0px)','scale(.62)'),offset:.18},{...T('translate(820px,0px)','scale(1)'),offset:.36},{...T('translate(820px,0px)','scale(1)'),offset:.62},{...T('translate(410px,0px)','scale(.62)'),offset:.81},T('translate(0px,0px)','scale(1)')],{...e,easing:'linear'});
+    go('p',[T('translate(0px,0px)','rotate(0deg)'),{...T('translate(-820px,0px)','rotate(-90deg)'),offset:.36},{...T('translate(-820px,0px)','rotate(-90deg)'),offset:.62},T('translate(0px,0px)','rotate(0deg)')],{...e,easing:'linear'});
+   
+  },
+  // „o” își ia avânt, lovește „+” și îl întoarce
+  push(){
+    go('o',[{...T('translate(0px,0px)'),easing:'ease-out'},{...T('translate(-70px,0px)'),offset:.25,easing:'ease-in'},{...T('translate(120px,0px)'),offset:.42,easing:'ease-out'},T('translate(0px,0px)')],{duration:1000,easing:'linear'});
+    go('p',[{...T('translate(0px,0px)','rotate(0deg)'),easing:'ease-out'},{...T('translate(110px,0px)','rotate(60deg)'),offset:.4,easing:'ease-in-out'},T('translate(0px,0px)','rotate(90deg)')],{duration:700,delay:420,easing:'linear'});
+   
+  },
+  // un inel pleacă din „o”, iar „+” răspunde când ajunge la el
+  pulse(){
+    go('o',[T('scale(1)'),{...T('scale(.9)'),offset:.4},T('scale(1)')],300);
+    go('inel',[{...T('scale(1)'),opacity:1},{...T('scale(1.75)'),opacity:0}],{duration:900,delay:120,easing:'ease-out'});
+    go('p',[T('scale(1)'),{...T('scale(.86)'),offset:.4},T('scale(1)')],{duration:420,delay:300});
+   
+  },
+  // „o” se desenează dintr-o linie, „+” din două bare
+  build(){
+    for(const i of['h','v'])go(i,[{opacity:1},{opacity:1}],1020);go('p',[{opacity:0},{opacity:0}],1020); // barele țin locul semnului
+    go('o',[{strokeDasharray:'1 1',strokeDashoffset:1,...T('rotate(-90deg)')},{strokeDasharray:'1 1',strokeDashoffset:0,...T('rotate(-90deg)')}],{duration:620,easing:'ease-in-out'});
+    go('h',[T('scaleX(0)'),T('scaleX(1)')],{duration:340,delay:430,fill:'backwards',easing:'ease-out'});
+    go('v',[T('scaleY(0)'),T('scaleY(1)')],{duration:340,delay:680,fill:'backwards',easing:'ease-out'});
+   
+  },
+  // „+” se strânge în „−” și revine, odată cu apăsarea lui „o”
+  minus(){
+    for(const i of['h','v'])go(i,[{opacity:1},{opacity:1}],900);go('p',[{opacity:0},{opacity:0}],900); // barele țin locul semnului
+    go('o',[T('scale(1)'),{...T('scale(.83)'),offset:.25},{...T('scale(.83)'),offset:.6},T('scale(1)')],{duration:900,easing:'ease-in-out'});
+    go('v',[T('scaleY(1)'),{...T('scaleY(.343)'),offset:.3},{...T('scaleY(.343)'),offset:.6},T('scaleY(1)')],{duration:900,easing:'ease-in-out'});
+   
+  },
+  // semnul se desface în particule fine, plutește și se reasamblează
+  particles(){
+    const q=14,[a,b]=cells(q),seed=l=>l.map(([x,y])=>[x,y,Math.random()*6.283,.35+Math.random()*.65,x/W*.16+Math.random()*.12]),A=seed(a),B=seed(b);
+    paintOn(2400,(x,t,co,cp)=>{
+      const at=([px,py,r,m,d])=>{
+        const u=io((t-d)/.3)*(1-io((t-.42-d)/.3)),f=u*m;
+        const w=Math.sin(py*.006+t*7)*70+Math.cos(px*.005-t*5)*50;
+        return[px+f*(Math.cos(r)*170+w),py+f*(Math.sin(r)*170+w*.7-40),q+.6-u*(q-5)];
+      };
+      dots(x,A,co,at);dots(x,B,cp,at);
+    });
+   
+  },
+  // particulele din „o” zboară și formează „+”, iar cele din „+” formează „o”, apoi revin
+  transfer(){
+    const q=14,[a,b]=cells(q),mix=l=>l.map(v=>[Math.random(),v]).sort((m,n)=>m[0]-n[0]).map(v=>v[1]);
+    const link=(l,to)=>{const m=mix(to);return Array.from({length:Math.max(l.length,m.length)},(_,i)=>{const[x,y]=l[i%l.length],[z,w]=m[i%m.length];return[x,y,z,w,Math.random()*.14,(Math.random()-.5)*420]})},A=link(a,b),B=link(b,a);
+    paintOn(2600,(x,t,co,cp)=>{
+      const at=([x0,y0,x1,y1,d,h])=>{const u=io((t-d)/.28)*(1-io((t-.56-d)/.28)),arc=4*u*(1-u);return[x0+(x1-x0)*u,y0+(y1-y0)*u+arc*h,q+.6-arc*8]};
+      dots(x,A,co,at);dots(x,B,cp,at);
+    });
+   
+  },
+  // semnul se dizolvă în pixeli mari și se reconstruiește
+  pixels(){
+    const q=35,[a,b]=cells(q),seed=l=>l.map(([x,y])=>[x,y,(x/W*.5+(1-y/H)*.2+Math.random()*.3)]),A=seed(a),B=seed(b);
+    paintOn(1900,(x,t,co,cp)=>{
+      const at=([px,py,d])=>{const off=t<.22+d*.45?(t-.06-d*.45)/.07:1-(t-.38-d*.45)/.07,s=1-Math.min(1,Math.max(0,off));return[px,py,s*(q-3)]};
+      dots(x,A,co,at);dots(x,B,cp,at);
+    });
+   
+  },
+  // o linie trece peste semn și îl redesenează, ca pe un terminal
+  scan(){
+    paintOn(1700,(x,t,co,cp)=>{
+      const y=-60+io((t-.1)/.74)*(H+120),shape=dx=>{x.save();x.translate(dx,0);x.strokeStyle=co;x.lineWidth=230;x.beginPath();x.arc(350,350,235,0,7);x.stroke();x.fillStyle=cp;x.fill(PLUS);x.restore()};
+      const band=(rows,dx)=>{x.save();x.beginPath();rows.forEach(([a,h])=>x.rect(-PAD,a,W+2*PAD,h));x.clip();shape(dx);x.restore()};
+      if(y>0)band([[0,y]],0);
+      const rows=[];for(let r=Math.max(0,Math.ceil(y/28)*28);r<H;r+=28)rows.push([r,9]);
+      if(rows.length)band(rows,0);
+      for(let k=0;k<4;k++){const r=y-20-k*34;if(r>-34&&r<H)band([[r,16]],Math.sin(t*90+k*2)*(46-k*10))} // rândurile proaspete tremură puțin
+      if(t>.08&&t<.86){x.fillStyle=co;x.fillRect(-60,y-5,W+120,10)}
+    });
+   
+  },
+  // semnul se scurge în jos și cade la loc, coloană cu coloană
+  rain(){
+    const q=20,[a,b]=cells(q),col={},seed=l=>l.map(([x,y])=>[x,y,col[x]??=Math.random()*.2,(1-y/H)*.1]),A=seed(a),B=seed(b);
+    paintOn(2300,(x,t,co,cp)=>{
+      const put=(l,c)=>{x.fillStyle=c;x.beginPath();for(const[px,py,d,e]of l){
+        const f=Math.max(0,(t-.04-d-(.1-e))/.2),g=Math.max(0,1-Math.max(0,t-.42-d-e)/.24);let dy,v;
+        if(t<.42+d+e){if(f>=1)continue;dy=f*f*620;v=f}else{dy=-g*g*720;v=g}
+        const w=(q+.6)*(1-v*.6),h=(q+.6)*(1+v*3.2),yy=py+dy;if(yy>H+260||yy<-280)continue;x.rect(px-w/2,yy-h/2,w,h)}x.fill()};
+      put(A,co);put(B,cp);
+    });
+   
+  },
+  // o undă trece prin semn și îl transformă în puncte, ca la tipar
+  halftone(){
+    const q=28,[a,b]=cells(q);
+    paintOn(2200,(x,t,co,cp)=>{
+      const on=io((t-.03)/.12)*(1-io((t-.84)/.12));
+      const put=(l,c)=>{x.fillStyle=c;x.beginPath();for(const[px,py]of l){
+        const d=Math.hypot(px-350,py-350)/900,w=.5+.5*Math.cos((d*1.6-t*2.6)*6.283),r=q*(.74-on*(.6-.42*w));x.moveTo(px+r,py);x.arc(px,py,r,0,6.284)}x.fill()};
+      put(a,co);put(b,cp);
+    });
+   
+  },
+  // semnul capătă grosime și se întoarce o dată în spațiu
+  volume(){
+    const q=20,[a,b]=cells(q),L=[-66,-44,-22,0,22,44,66];
+    paintOn(2400,(x,t,co,cp)=>{
+      const base=x.globalAlpha,e=io((t-.05)/.9),g=e*6.2832,c=Math.cos(g),s=Math.sin(g),dep=Math.sin(Math.min(1,e)*3.1416);
+      const grp=[[a,co,-410],[b,cp,410]].sort((m,n)=>(-n[2]*s)-(-m[2]*s));
+      for(const[l,colr]of grp){
+        const zs=c>=0?[...L].reverse():L;
+        zs.forEach((z0,i)=>{const z=z0*dep;x.globalAlpha=base*(i===zs.length-1?1:.42);x.fillStyle=colr;x.beginPath();
+          for(const[px,py]of l){const dx=px-760,Z=-dx*s+z*c,p=2600/(2600+Z),w=(q+.8)*Math.max(Math.abs(c),.22)*p,h=(q+.8)*p;x.rect(760+(dx*c+z*s)*p-w/2,350+(py-350)*p-h/2,w,h)}x.fill()});
+      }
+    });
+   
+  },
+  // semnul se stinge și revine în trepte, ca blocurile din modul text
+  blocks(){
+    const q=12.5,M=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],seed=l=>l.map(([x,y])=>{const i=Math.floor(x/q),j=Math.floor(y/q);return[x,y,(M[(j%4)*4+i%4]+.5)/16,((i>>2)*37+(j>>2)*61)%17/17]}),[a,b]=cells(q),A=seed(a),B=seed(b);
+    paintOn(2000,(x,t,co,cp)=>{
+      const at=([px,py,m,c])=>{const s=px/W*.2+c*.12,f=t<.5?1-(t-.06-s*.7)/.2:(t-.5-s*.7)/.2,l=Math.round(Math.min(1,Math.max(0,f))*4)/4;return[px,py,l>m?q+.5:0]};
+      dots(x,A,co,at);dots(x,B,cp,at);
+    });
+   
+  },
+  // semnul se retrage într-o linie subțire, apoi se umple la loc
+  outline(){
+    paintOn(2400,(x,t,co,cp)=>{
+      const f=1-io((t-.05)/.28)+io((t-.62)/.3),w=Math.max(6,230*f);x.strokeStyle=co;x.lineWidth=w;
+      if(f>.98){x.beginPath();x.arc(350,350,235,0,7);x.stroke()}
+      else{const h=115*f;x.lineWidth=h+7;for(const r of[350-h/2-3.5,120+h/2+3.5]){x.beginPath();x.arc(350,350,r,0,7);x.stroke()}}
+      x.save();x.clip(PLUS);x.strokeStyle=cp;x.lineWidth=f>.98?500:14+f*240;x.stroke(PLUS);x.restore();
+    });
+   
+  },
+  neon:signature.osaka,ascii:signature.terminal,docking:signature.houston,
+};
+// pe rând, în ordine amestecată: nimic nu se repetă până nu trec toate
+let bag=[],lastMove;
+const nextMove=()=>{
+  if(!bag.length){bag=Object.keys(moves).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);if(bag.at(-1)===lastMove)bag.unshift(bag.pop())}
+  return lastMove=bag.pop();
+};
 // ── Osaka Jade, orașul: în ceață, pe trei planuri, cu trafic aerian și ploaie fină
 const city=(()=>{
   const c=el('canvas'),x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),J='45,213,183',hue=[J,J,'80,148,117','193,196,151','255,83,69'];
@@ -310,7 +478,7 @@ let turn=0;
 // „o” se apasă, „+” face un sfert de tură
 const press=()=>{
   if(calm.matches)return;
-  halt();if(shown)return signature[shown]();
+  reset();if(shown)return signature[shown]();
   p.style.transform=`rotate(${turn+=90}deg)`;
   o.animate([{transform:'scale(1)'},{transform:'scale(.83)',offset:.3},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
 };
@@ -334,9 +502,13 @@ let timer;
 const next=ms=>{clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)press();next(5000+Math.random()*9000)},ms)};
 stage(palettes[n].s||'');
 next(900);
-document.getElementById('mark').addEventListener('click',()=>{
+document.getElementById('tap-o').addEventListener('click',()=>{
   n=(n+1)%palettes.length;fade();stage(palettes[n].s||'');press();countTap(palettes[n].n);next(5000+Math.random()*9000);
   try{localStorage.setItem('paleta',n)}catch{}
+});
+document.getElementById('tap-plus').addEventListener('click',()=>{
+  const name=nextMove();reset();next(5000+Math.random()*9000);countMove(name);
+  if(calm.matches)go('p',[{opacity:.4},{opacity:1}],200);else moves[name]();
 });
 }
 </script>
