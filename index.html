@@ -52,12 +52,16 @@ main{position:relative}@media(min-width:900px){#panou{position:absolute;top:clam
 .cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
 [data-stil=osaka] footer{border-color:transparent}
 [data-stil=terminal]::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+#acord{position:fixed;z-index:2;right:clamp(12px,5vw,72px);bottom:clamp(12px,3vw,32px);width:min(400px,calc(100% - 2*clamp(12px,5vw,72px)));padding:16px 18px;border:2px solid;border-radius:14px;background:var(--g);font-size:15px;line-height:1.45}
+#acord[hidden]{display:none}#acord p{margin:0 0 12px}#acord div{display:flex;gap:10px}
+#acord button{flex:1;min-height:44px;font:inherit;color:inherit;background:none;border:2px solid;border-radius:10px;cursor:pointer;touch-action:manipulation}
+#acord button:focus-visible{outline:3px solid var(--i);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>
 // paleta salvată se pune înainte de primul desen, ca pagina să nu clipească la încărcare
-// g = fundal, i = text și „+”, o = „o”, s = stilul cu scenă proprie
-const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "ploaie"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F"}, {"g": "#0B1320", "i": "#DCE6EA", "o": "#FF6B2C", "s": "houston"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D"}];
+// g = fundal, i = text și „+”, o = „o”, s = stilul cu scenă proprie, n = numele din statistici
+const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B", "n": "graphite"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8", "n": "raspberry"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55", "n": "mint"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal", "n": "terminal"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360", "n": "navy"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF", "n": "peach"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B", "n": "dark green"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "ploaie", "n": "osaka jade rain"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E", "n": "lilac"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF", "n": "black"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F", "n": "orange"}, {"g": "#0B1320", "i": "#DCE6EA", "o": "#FF6B2C", "s": "houston", "n": "houston"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627", "n": "petrol"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B", "n": "warm white"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A", "n": "violet"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka", "n": "osaka jade city"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B", "n": "lemon"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3", "n": "burgundy"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C", "n": "sky"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D", "n": "blue"}];
 let n=0;
 const set=(k,v)=>document.documentElement.style.setProperty('--'+k,v);
 const ground=c=>{set('g',c);document.querySelector('meta[name=theme-color]').content=c};
@@ -76,9 +80,36 @@ set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 <div id="panou" aria-hidden="true"></div>
 <h2>Useful apps for weekdays<br>Games for the weekend</h2>
 <footer>
-<p class="jos"><span class="soon">Soon</span><a class="mail" href="mailto:contact@otherthings.ro">contact@otherthings.ro</a><span>Seriously building things.</span></p>
+<p class="jos"><span class="soon">Soon</span><a class="mail" href="mailto:contact@otherthings.ro">contact@otherthings.ro</a><a class="mail" href="/privacy/">Privacy</a><span>Seriously building things.</span></p>
 </footer>
 </main>
+<section id="acord" aria-label="Analytics" hidden>
+<p>Can we count visits and logo taps with Google Analytics cookies? <a href="/privacy/">Privacy</a></p>
+<div><button type="button" id="refuz">Decline</button><button type="button" id="accept">Accept</button></div>
+</section>
+<script>
+// Google Analytics, prin Tag Manager, se încarcă abia după „Accept”; fără acord nu pleacă nimic la Google
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+let counting=false;
+const analytics=()=>{
+  if(counting)return;counting=true;
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+  gtag('js',new Date());
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-NMBMHDHW';document.head.append(s);
+};
+// un tap pe logo, cu paleta sau stilul care apare
+const countTap=palette=>{if(counting)gtag('event','palette_change',{palette})};
+{
+const box=document.getElementById('acord');
+const read=()=>{try{return localStorage.getItem('analytics')}catch{return null}};
+const choose=v=>{try{localStorage.setItem('analytics',v)}catch{}box.hidden=true;if(v==='yes')analytics()};
+document.getElementById('accept').onclick=()=>choose('yes');document.getElementById('refuz').onclick=()=>choose('no');
+const v=read();if(v==='yes')analytics();else box.hidden=v==='no';
+// la întoarcerea din /privacy/ pagina poate veni din memorie, cu alegerea veche
+addEventListener('pageshow',e=>{if(e.persisted&&read()!==v)location.reload()});
+}
+</script>
 <script>
 {
 const o=document.getElementById('o'),p=document.getElementById('p');
@@ -302,7 +333,7 @@ const next=ms=>{clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)pr
 stage(palettes[n].s||'');
 next(900);
 document.getElementById('mark').addEventListener('click',()=>{
-  n=(n+1)%palettes.length;fade();stage(palettes[n].s||'');press();next(5000+Math.random()*9000);
+  n=(n+1)%palettes.length;fade();stage(palettes[n].s||'');press();countTap(palettes[n].n);next(5000+Math.random()*9000);
   try{localStorage.setItem('paleta',n)}catch{}
 });
 }
