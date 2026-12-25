@@ -438,10 +438,10 @@ const scene={
    const P=palettes.find(q=>q.s==='houston'),I=P.i,O=P.o,D=Math.PI/180,raw=atob(LAND),pts=[],N=6400;
    const vec=(la,lo)=>[Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D),Math.cos(la*D)*Math.cos(lo*D)];
    for(let i=0;i<N;i++)if(raw.charCodeAt(i>>3)>>(i&7)&1){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=((i*137.50776405)%360)*D;pts.push([r*Math.sin(a),y,r*Math.cos(a)])}
-   const ST=[['BUCHAREST',vec(44.4,26.1)],['HOUSTON',vec(29.6,-95.1)],['CANBERRA',vec(-35.4,149)],['MADRID',vec(40.4,-4.2)]];
-   let ct,st,w,h,d,R,X0,Y0,key,id,last=0,txt=0,t0,stars;
+   const ST=[['BUCHAREST',44.4,26.1],['VIENNA',48.2,16.4],['AMSTERDAM',52.4,4.9],['LONDON',51.5,-.1],['NEW YORK',40.7,-74],['LOS ANGELES',34.1,-118.2],['SINGAPORE',1.35,103.8],['OSAKA',34.7,135.5]].map(([m,a,b])=>[m,vec(a,b),-1]);
+   let link,since=0,ct,st,w,h,d,R,X0,Y0,key,id,last=0,txt=0,t0,stars;
    const box=()=>[...document.querySelectorAll('.name,h2,.jos>*')].map(e=>e.getBoundingClientRect()).filter(q=>q.width).map(q=>[q.left-10,q.top-8,q.right+10,q.bottom+8]);
-   const size=()=>{w=innerWidth;h=innerHeight;key=w+'x'+h;d=Math.min(devicePixelRatio||1,w<700?1.5:2);c.width=w*d;c.height=h*d;const m=w<700,tilt=m?.08:.36;ct=Math.cos(tilt);st=Math.sin(tilt);R=m?w*.78:Math.min(h*.66,w*.38);X0=m?w*.62:w*.72;Y0=h-R*.12;if(m){const q=document.querySelector('h2').getBoundingClientRect();Y0=R+Math.min(q.width?q.bottom+scrollY+R*.15:h,h-R*.62)} // pe telefon, globul răsare sub headline
+   const size=()=>{w=innerWidth;h=innerHeight;key=w+'x'+h;d=Math.min(devicePixelRatio||1,w<700?1.5:2);c.width=w*d;c.height=h*d;const m=w<700,tilt=m?.08:.13;ct=Math.cos(tilt);st=Math.sin(tilt);R=m?w*.78:Math.min(h*.66,w*.38);X0=m?w*.62:w*.72;Y0=h-R*.12;if(m){const q=document.querySelector('h2').getBoundingClientRect();Y0=R+Math.min(q.width?q.bottom+scrollY+R*.15:h,h-R*.62)} // pe telefon, globul răsare sub headline
    
      stars=Array.from({length:Math.round(w*h/9000)},()=>[Math.random()*w,Math.random()*h,Math.random()*.35+.08])};
    const draw=n=>{
@@ -457,16 +457,19 @@ const scene={
     for(const v of pts){const q=view(v);if(q[2]<.02||q[1]>h+4||q[0]>w+4||q[0]<-4)continue;const lit=v[0]*sun[0]+v[1]*sun[1]+v[2]*sun[2]>-.05,t=B.some(b=>q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3]);L[t?0:!lit?1:q[2]<.35?2:3].push(q)}
     L.forEach((l,k)=>{x.globalAlpha=[.14,.36,.55,.85][k];x.fillStyle=I;x.beginPath();for(const q of l){const r=z*(.55+.45*q[2]);x.rect(q[0]-r/2,q[1]-r/2,r,r)}x.fill()});
     // orbita, înclinată la 51,6°
-    const inc=51.6*D,orb=u=>[Math.cos(u)*Math.cos(.25)-Math.sin(u)*Math.cos(inc)*Math.sin(.25),Math.sin(u)*Math.sin(inc),Math.cos(u)*Math.sin(.25)+Math.sin(u)*Math.cos(inc)*Math.cos(.25)],K=1.13,hid=q=>q[2]<0&&Math.hypot(q[0]-X0,q[1]-Y0)<R,U=s*.26+.45;
+    // orbita se rotește încet, ca „o” să treacă pe rând pe la toate orașele
+   const inc=51.6*D,nd=.25+s*.105,cn=Math.cos(nd),sn=Math.sin(nd),orb=u=>[Math.cos(u)*cn-Math.sin(u)*Math.cos(inc)*sn,Math.sin(u)*Math.sin(inc),Math.cos(u)*sn+Math.sin(u)*Math.cos(inc)*cn],K=1.13,hid=q=>q[2]<0&&Math.hypot(q[0]-X0,q[1]-Y0)<R,U=s*.26+.45;
     x.strokeStyle=I;x.globalAlpha=.3;x.setLineDash([3,6]);x.beginPath();let up=true;for(let k=0;k<=180;k++){const q=view(orb(k*Math.PI/90),K);if(hid(q))up=true;else{x[up?'moveTo':'lineTo'](q[0],q[1]);up=false}}x.stroke();x.setLineDash([]);
-    const o=orb(U),q=view(o,K),near=ST.map(([m,v])=>[m,v,v[0]*o[0]+v[1]*o[1]+v[2]*o[2]]).sort((a,b)=>b[2]-a[2])[0],on=near[2]>.8,f=w<700?.8:1;
-    for(const[m,v]of ST){const e=view(v);if(e[2]<.05||B.some(b=>e[0]>b[0]-8&&e[0]<b[2]+8&&e[1]>b[1]-8&&e[1]<b[3]+8))continue;const a=on&&m===near[0],r=(a?9:7)*f,T=2.6*f;x.globalAlpha=1;x.fillStyle=a?O:I;x.fillRect(e[0]-r,e[1]-T/2,2*r,T);x.fillRect(e[0]-T/2,e[1]-r,T,2*r);
+    const o=orb(U),q=view(o,K),dot=v=>v[0]*o[0]+v[1]*o[1]+v[2]*o[2],f=w<700?.8:1;
+    // semnalul stă cel puțin 1,3 s la un oraș, apoi trece la cel vizibil la care n-a mai fost de cel mai mult timp
+   if(!link||dot(link[1])<.74||s-since>1.3){const c=ST.filter(a=>dot(a[1])>.78).sort((a,b)=>a[2]-b[2]||dot(b[1])-dot(a[1]))[0];if(c!==link){link=c;since=s}if(link)link[2]=s}
+   for(const[m,v]of ST){const e=view(v);if(e[2]<.05||B.some(b=>e[0]>b[0]-8&&e[0]<b[2]+8&&e[1]>b[1]-8&&e[1]<b[3]+8))continue;const a=link&&m===link[0],r=(a?9:7)*f,T=2.6*f;x.globalAlpha=1;x.fillStyle=a?O:I;x.fillRect(e[0]-r,e[1]-T/2,2*r,T);x.fillRect(e[0]-T/2,e[1]-r,T,2*r);
      if(a&&!hid(q)){x.strokeStyle=O;x.lineWidth=1.4;x.globalAlpha=.75;x.beginPath();x.moveTo(e[0],e[1]);x.lineTo(q[0],q[1]);x.stroke();const u=s*.8%1;x.globalAlpha=1-u;x.beginPath();x.arc(e[0],e[1],r+u*26*f,0,7);x.stroke()}}
     const T=(a,b)=>B.some(q=>a>q[0]&&a<q[2]&&b>q[1]&&b<q[3])?.25:1; // peste texte, „o” se stinge
    x.strokeStyle=O;x.lineCap='round';for(let k=0;k<26;k++){const a=view(orb(U-k*.022),K),b=view(orb(U-(k+1)*.022),K);if(hid(a)||hid(b))continue;x.globalAlpha=.6*(1-k/26)*T(a[0],a[1]);x.lineWidth=(3-k*.08)*f;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
     if(!hid(q)){x.globalAlpha=T(q[0],q[1]);x.fillStyle=P.g;x.lineWidth=6*f;x.beginPath();x.arc(q[0],q[1],9*f,0,7);x.fill();x.stroke()}
     if(n-txt>240||!txt){txt=n||1;const la=Math.asin(o[1])/D,lo=Math.atan2(o[0],o[2])/D,F=(v,a,b)=>Math.abs(v).toFixed(1).padStart(5)+(v<0?b:a),r=(a,b)=>a.padEnd(10)+b+'\n';
-     pre.textContent=r('UTC',now.toISOString().slice(11,19))+r('LAT',F(la,'N','S'))+r('LON',F(lo,'E','W'))+r('SIGNAL',on?near[0]:'--')+'\n'+r('APPS','GO')+r('GAMES','GO')+r('SITE','SOON')}
+     pre.textContent=r('UTC',now.toISOString().slice(11,19))+r('LAT',F(la,'N','S'))+r('LON',F(lo,'E','W'))+r('SIGNAL',link?link[0]:'--')+'\n'+r('APPS','GO')+r('GAMES','GO')+r('SITE','SOON')}
    };
    const rs=()=>{if(key!==innerWidth+'x'+innerHeight&&(innerWidth!==w||Math.abs(innerHeight-h)>120)){size();draw(last||performance.now())}};
    const step=n=>{id=requestAnimationFrame(step);if(n-last<30)return;last=n;draw(n)};
