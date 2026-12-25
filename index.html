@@ -41,7 +41,7 @@ svg{display:block;overflow:visible}
 h1{margin:0;position:relative}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h2{margin:0;font-size:clamp(25px,4.6vw,60px);line-height:1.15;font-weight:700;letter-spacing:-.04em}
 footer{margin-top:auto;border-top:3px solid;padding-top:20px}
-footer p{margin:0}.jos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.02em}.mail{text-decoration-thickness:1px}@media(max-width:699px){.mail{order:1;padding:8px 0}[data-stil=terminal] main{gap:32px}}.firma{margin-top:14px!important;font-size:13px;line-height:1.7;max-width:110ch}
+footer p{margin:0}.jos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.02em}.jos{align-items:baseline}.priv{font-size:14px;letter-spacing:0;text-decoration-thickness:1px;padding:12px 6px;margin:-12px -6px}@media(max-width:699px){.jos{column-gap:12px}[data-stil=terminal] main{gap:44px}}.firma{margin-top:14px!important;font-size:13px;line-height:1.7;max-width:110ch}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px;}
 @media(min-width:900px){main{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto}h2{align-self:end;justify-self:end;font-size:clamp(28px,3.3vw,46px)}footer{grid-column:1/-1}}
 #mark{position:relative}
@@ -80,7 +80,7 @@ set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 <div id="panou" aria-hidden="true"></div>
 <h2>Useful apps for weekdays<br>Games for the weekend</h2>
 <footer>
-<p class="jos"><span class="soon">Soon</span><a class="mail" href="mailto:contact@otherthings.ro">contact@otherthings.ro</a><a class="mail" href="/privacy/">Privacy</a><span>Seriously building things.</span></p>
+<p class="jos"><span class="soon">Soon</span><a class="priv" href="/privacy/">Privacy</a><span>Seriously building things.</span></p>
 </footer>
 </main>
 <section id="acord" aria-label="Analytics" hidden>
@@ -98,8 +98,8 @@ const analytics=()=>{
   gtag('js',new Date());
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-NMBMHDHW';document.head.append(s);
 };
-// un tap pe logo, cu paleta sau stilul care apare
-const countTap=palette=>{if(counting)gtag('event','palette_change',{palette})};
+// numără tap-urile pe logo, cu paleta sau stilul care apare
+const countTap=palette=>{if(counting)gtag('event','logo_tap',{palette})};
 {
 const box=document.getElementById('acord');
 const read=()=>{try{return localStorage.getItem('analytics')}catch{return null}};
