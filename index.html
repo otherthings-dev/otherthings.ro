@@ -41,7 +41,7 @@ svg{display:block;overflow:visible}
 h1{margin:0;position:relative}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h2{margin:0;font-size:clamp(25px,4.6vw,60px);line-height:1.15;font-weight:700;letter-spacing:-.04em}
 footer{margin-top:auto;border-top:3px solid;padding-top:20px}
-footer p{margin:0}.jos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.02em}.firma{margin-top:14px!important;font-size:13px;line-height:1.7;max-width:110ch}
+footer p{margin:0}.jos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.02em}.mail{text-decoration-thickness:1px}@media(max-width:699px){.mail{order:1;padding:8px 0}[data-stil=terminal] main{gap:32px}}.firma{margin-top:14px!important;font-size:13px;line-height:1.7;max-width:110ch}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px;}
 @media(min-width:900px){main{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto}h2{align-self:end;justify-self:end;font-size:clamp(28px,3.3vw,46px)}footer{grid-column:1/-1}}
 #mark{position:relative}
@@ -76,7 +76,7 @@ set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 <div id="panou" aria-hidden="true"></div>
 <h2>Useful apps for weekdays<br>Games for the weekend</h2>
 <footer>
-<p class="jos"><span class="soon">Soon</span><span>Seriously building things.</span></p>
+<p class="jos"><span class="soon">Soon</span><a class="mail" href="mailto:contact@otherthings.ro">contact@otherthings.ro</a><span>Seriously building things.</span></p>
 </footer>
 </main>
 <script>
@@ -161,7 +161,7 @@ const city=(()=>{
   let id,off,on=false,w,h,d,key,planes,puff,rain,fog,cars,glow,last;
   c.className='fundal';c.setAttribute('aria-hidden',true);
   // ferestrele și firmele luminoase ocolesc textele
-  const zone=()=>[...document.querySelectorAll('.name,h2,#mark,.jos span')].map(e=>e.getBoundingClientRect()).map(q=>[q.left,q.top+scrollY,q.right,q.bottom+scrollY].map(Math.round));
+  const zone=()=>[...document.querySelectorAll('.name,h2,#mark,.jos>*')].map(e=>e.getBoundingClientRect()).map(q=>[q.left,q.top+scrollY,q.right,q.bottom+scrollY].map(Math.round));
   const size=()=>{
     w=innerWidth;h=innerHeight;d=w>700?1:Math.min(devicePixelRatio||1,1.5);const text=zone(),z=w<700?.72:1,front=[];key=text.join();c.width=w*d;c.height=h*d;glow=[];
     // orașul se desenează o singură dată; planurile din spate sunt mai șterse și mai înalte
@@ -238,7 +238,7 @@ const scene={
    for(let i=0;i<N;i++)if(raw.charCodeAt(i>>3)>>(i&7)&1){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=((i*137.50776405)%360)*D;pts.push([r*Math.sin(a),y,r*Math.cos(a)])}
    const ST=[['BUCHAREST',vec(44.4,26.1)],['HOUSTON',vec(29.6,-95.1)],['CANBERRA',vec(-35.4,149)],['MADRID',vec(40.4,-4.2)]];
    let ct,st,w,h,d,R,X0,Y0,key,id,last=0,txt=0,t0,stars;
-   const box=()=>[...document.querySelectorAll('.name,h2,.jos span')].map(e=>e.getBoundingClientRect()).filter(q=>q.width).map(q=>[q.left-10,q.top-8,q.right+10,q.bottom+8]);
+   const box=()=>[...document.querySelectorAll('.name,h2,.jos>*')].map(e=>e.getBoundingClientRect()).filter(q=>q.width).map(q=>[q.left-10,q.top-8,q.right+10,q.bottom+8]);
    const size=()=>{w=innerWidth;h=innerHeight;key=w+'x'+h;d=Math.min(devicePixelRatio||1,w<700?1.5:2);c.width=w*d;c.height=h*d;const m=w<700,tilt=m?.08:.36;ct=Math.cos(tilt);st=Math.sin(tilt);R=m?w*.78:Math.min(h*.66,w*.38);X0=m?w*.62:w*.72;Y0=h-R*.12;if(m){const q=document.querySelector('h2').getBoundingClientRect();Y0=R+Math.min(q.width?q.bottom+scrollY+R*.15:h,h-R*.62)} // pe telefon, globul răsare sub headline
    
      stars=Array.from({length:Math.round(w*h/9000)},()=>[Math.random()*w,Math.random()*h,Math.random()*.35+.08])};
