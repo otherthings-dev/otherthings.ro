@@ -71,7 +71,7 @@ main{position:relative}@media(min-width:900px){#panou{position:absolute;top:clam
 <script>
 // paleta salvată se pune înainte de primul desen, ca pagina să nu clipească la încărcare
 // g = fundal, i = text și „+”, o = „o”, s = stilul cu scenă proprie, n = numele din statistici
-const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B", "n": "graphite"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8", "n": "raspberry"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55", "n": "mint"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal", "n": "terminal"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360", "n": "navy"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF", "n": "peach"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B", "n": "dark green"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E", "n": "lilac"}, {"g": "#0B1320", "i": "#DCE6EA", "o": "#FF6B2C", "s": "houston", "n": "houston"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF", "n": "black"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F", "n": "orange"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627", "n": "petrol"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B", "n": "warm white"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka", "n": "osaka jade"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A", "n": "violet"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B", "n": "lemon"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3", "n": "burgundy"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C", "n": "sky"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D", "n": "blue"}];
+const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B", "n": "graphite"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8", "n": "raspberry"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55", "n": "mint"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal", "n": "terminal"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360", "n": "navy"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF", "n": "peach"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B", "n": "dark green"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "ploaie", "n": "osaka jade rain"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E", "n": "lilac"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF", "n": "black"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F", "n": "orange"}, {"g": "#0B1320", "i": "#DCE6EA", "o": "#FF6B2C", "s": "houston", "n": "houston"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627", "n": "petrol"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B", "n": "warm white"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A", "n": "violet"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka", "n": "osaka jade city"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B", "n": "lemon"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3", "n": "burgundy"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C", "n": "sky"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D", "n": "blue"}];
 let n=0;
 const set=(k,v)=>document.documentElement.style.setProperty('--'+k,v);
 const ground=c=>{set('g',c);document.querySelector('meta[name=theme-color]').content=c};
@@ -123,7 +123,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&read()!==v)location.reload()});
 <script>
 {
 const o=document.getElementById('o'),p=document.getElementById('p');
-// ── Stilurile cu scenă proprie: Terminal, Osaka Jade, Houston. Fiecare are paleta, fundalul și animația lui.
+// ── Stilurile cu scenă proprie: Terminal, Osaka Jade (ploaie și oraș), Houston. Fiecare are paleta, fundalul și animația lui.
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const MONO='ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -195,6 +195,7 @@ const signature={
     });
   },
 };
+signature.ploaie=signature.osaka;
 // ── Animațiile lui „+”: un tap pe „+” pornește alta de fiecare dată, în paleta curentă
 const $=id=>document.getElementById(id);
 let live=[];
@@ -297,7 +298,7 @@ const nextMove=()=>{
   if(!bag.length){bag=Object.keys(moves).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);if(bag.at(-1)===lastMove)bag.unshift(bag.pop())}
   return lastMove=bag.pop();
 };
-// ── Osaka Jade: oraș în ceață, pe trei planuri, cu trafic aerian și ploaie fină
+// ── Osaka Jade, orașul: în ceață, pe trei planuri, cu trafic aerian și ploaie fină
 const city=(()=>{
   const c=el('canvas'),x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),J='45,213,183',hue=[J,J,'80,148,117','193,196,151','255,83,69'];
   let id,off,on=false,w,h,d,key,planes,puff,rain,fog,cars,glow,last;
@@ -340,10 +341,29 @@ const city=(()=>{
     if(v){document.body.prepend(c);size();last=0;if(calm.matches)draw(1,0);else id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1)}
     else{c.style.opacity=0;if(!calm.matches)id=requestAnimationFrame(step);off=setTimeout(()=>{cancelAnimationFrame(id);c.remove()},750)}};
 })();
+// ── Osaka Jade, ploaia: reflexii de neon pe asfaltul ud
+const wet=(()=>{
+  const c=el('canvas'),x=c.getContext('2d');let id,on=false,w,h,bars,rain,last;
+  c.className='fundal';c.setAttribute('aria-hidden',true);
+  const R=(a,b)=>a+Math.random()*(b-a),hue=['45,213,183','45,213,183','80,148,117','193,196,151','255,83,69'];
+  const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight;const n=Math.round(Math.max(9,Math.min(26,w/48)));
+    bars=Array.from({length:n},(_,i)=>({x:(i+R(.1,.9))*w/n,w:R(5,Math.min(46,w/14)),h:R(.16,.5)*h,c:hue[Math.random()*(i%4?4:5)|0],a:R(.1,.26),p:R(0,6),s:R(.4,1.5)}));
+    rain=Array.from({length:Math.round(Math.min(130,w*h/7500))},()=>({x:R(0,w),y:R(0,h),l:R(14,46),v:R(9,19),a:R(.08,.3)}))};
+  const draw=(t,dt)=>{x.clearRect(0,0,w,h);
+    for(const b of bars){const a=b.a*(.72+.28*Math.sin(t*b.s+b.p)),g=x.createLinearGradient(0,h,0,h-b.h);g.addColorStop(0,`rgba(${b.c},${a})`);g.addColorStop(.35,`rgba(${b.c},${a*.55})`);g.addColorStop(1,`rgba(${b.c},0)`);x.fillStyle=g;
+      for(let y=h-b.h;y<h;y+=7){const d=(y-(h-b.h))/b.h,o=(Math.sin(y*.21+t*2*b.s+b.p)+Math.sin(y*.57-t*3*b.s))*b.w*.09*d;x.fillRect(b.x-b.w/2+o,y,b.w*(.55+.45*d),5)}}
+    for(const r of rain){r.y+=r.v*dt;if(r.y>h){r.y=-r.l;r.x=R(0,w)}x.fillStyle=`rgba(140,211,203,${r.a})`;x.fillRect(r.x,r.y,1,r.l)}};
+  const step=n=>{const dt=Math.min(3,(n-(last||n))/16.7);last=n;draw(n/1000,dt);id=requestAnimationFrame(step)};
+  let off;addEventListener('resize',()=>{if(on&&(innerWidth!==w||Math.abs(innerHeight-h)>120)){size();draw(1,0)}});
+  return v=>{if(v===on)return;on=v;clearTimeout(off);cancelAnimationFrame(id);
+    if(v){document.body.prepend(c);size();last=0;if(calm.matches)draw(1,0);else id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1)}
+    else{c.style.opacity=0;if(!calm.matches)id=requestAnimationFrame(step);off=setTimeout(()=>{cancelAnimationFrame(id);c.remove()},750)}};
+})();
 // uscatul (Natural Earth, 110m) pe o rețea de 6400 de puncte egal distribuite, câte un bit de punct
 const LAND='AACAhJAAEBICAkLAABkKIAdi7EDMHJl5M/Ft7r3dv7/y9v//ytrdeyt/f+WtvL2Vsfv3Vt7Oykq5OykzZ+Sk3JyQn3NzemZOyO2ZOTU/p+bm3Jyc23Nzem5Oz8m5OT0np+bmnJyak1Nze25Ozcm5OTU3p2Zk3Iyek1Mzak5OzOkYGTknJ2ZUjIyYUzNyYk5Ozak5OTGjJuRUjJiYU1Nyck5OyYkZMTUjJuT0jJiSURNiakZMyKgJMSWjp2TUnJiSUVNiSk5NyakpMSWnpuTUlJKSU1BiSkpJySkpJSWnpERUlJKSU1BqKkpJgSkpJQWlpFSUlJICU1JKCkpJoSEhJQWkpFAQkJICQ0JKCkhNoSEoNRWEpFAQkJoCQkBqCghJISEgNQWEohAQEJrCQlBKCAhFISEgBQWEoJAQEAJCQkAKKAhFISEgJBSEgJBQEAIKQkFIKggBZaEgJRSEgpJQEAKKQkBJKAgABaGgBBUEgJJUVAAKAkEBKAgABaGoABUEogJUUAAKAlEBKgpABaCoABQEoiJUVAAKQFEBKihEBaCgCBQQoiJQVAQKSEERKigGBeSgCBQQggJyUAwKSEEBKCAGBaSgCBQQggJQUAAKSEEBKCAEBaCgABwQggJQUAAKSEEBKCAERaCgCBSRggJQQACKQkEBKCAEBaCgCBSFggJQZACKQkERKCoBRaDICBSFgiJQRACKQBERKApBRaCICBSBIiJQFISKQBERKApBRaAICBWBIiJQFISKQBEQKAJFRKAICBWBIiBQBISIQBEQKAJFQKAICBGBIiBQBIyAQBEQIAJEQKAACAGBAiBAAAiAAAEQAgAEQIAAEAABAiAAAAiEAAEgAAAEQgAAEAAAAAAAAAgEAAAgAAAAQAAAEAAAAAAAAAgAAAAgAAAAAEAAAAAAAEAAAAAAAAAgAAAAgAAAAAAAAEAAAAAAAAAAAAAAgAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAEFICQkpISSkpLaWntfSUltbzc35ez+/5fb2/5/f3//8=';
 // ── Scenele: pornesc odată cu stilul și întorc funcția care le oprește
 const scene={
+  ploaie(){wet(true);return()=>wet(false)},
   osaka(){city(true);return()=>city(false)},
   terminal(p){
     const pre=el('pre'),all=['$ whoami','other things','','$ ls -A','.other  mon-fri  sat-sun','','$ cat .other','cat: .other: Permission denied','','$ make other things','cc     other.c   -o other','cc     things.c   -o things','','$ date -d soon','date: invalid date ‘soon’'].join('\n');p.append(pre);let i=0,id;
