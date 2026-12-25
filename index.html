@@ -46,29 +46,22 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px;}
 @media(min-width:900px){main{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto}h2{align-self:end;justify-self:end;font-size:clamp(28px,3.3vw,46px)}footer{grid-column:1/-1}}
 #mark{position:relative}
 .fundal{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .7s}
-#panou,.fbar,.fst{font:500 14px/1.5 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+#panou{font:500 14px/1.5 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
 #panou:empty{display:none}#panou pre{margin:0;font:inherit;white-space:pre-wrap}[data-stil=terminal] #panou{min-height:336px}
 main{position:relative}@media(min-width:900px){#panou{position:absolute;top:clamp(28px,5vw,72px);right:clamp(20px,5vw,72px);width:min(38%,480px);font-size:16px}}
 .cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
 [data-stil=osaka] footer{border-color:transparent}
 [data-stil=terminal]::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
-[data-stil=fox]{position:relative}[data-stil=fox] main{padding-top:max(48px,5vw);padding-bottom:max(48px,5vw)}
-.fbar,.fst{position:absolute;left:0;right:0;height:24px;line-height:24px;padding:0 clamp(8px,5vw,72px);background:#AAAAAA;color:#000;display:flex;gap:clamp(10px,3vw,28px);overflow:hidden;white-space:nowrap}
-.fbar{top:0}.fbar b{color:#AA0000;font-weight:inherit}.fst{bottom:0;justify-content:space-between}
-.fw{position:relative;border:4px double #FFFFFF;color:#FFFFFF;background:#00AAAA;box-shadow:10px 10px 0 rgba(0,0,0,.55);padding:14px 12px 10px}
-.ft{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#00AAAA;padding:0 8px;line-height:22px}
-.fb{color:#000;border-color:#000}.fg{display:grid;grid-template-columns:1fr 1.3fr 1fr}.fg span{padding:2px 6px;border-right:1px solid #000}.fg span:nth-child(3n){border:0}.fg span:nth-child(-n+3){border-bottom:1px solid #000}.fg .on{background:#000;color:#FFFF55}
-.fc{margin:26px 0 12px 22%;background:#0000AA}.fc .ft{background:#0000AA}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>
 // paleta salvată se pune înainte de primul desen, ca pagina să nu clipească la încărcare
 // g = fundal, i = text și „+”, o = „o”, s = stilul cu scenă proprie
-const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F"}, {"g": "#0000AA", "i": "#FFFFFF", "o": "#FFFF55", "s": "fox"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D"}];
+const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "ploaie"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F"}, {"g": "#0B1320", "i": "#DCE6EA", "o": "#FF6B2C", "s": "houston"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D"}];
 let n=0;
 const set=(k,v)=>document.documentElement.style.setProperty('--'+k,v);
 const ground=c=>{set('g',c);document.querySelector('meta[name=theme-color]').content=c};
-try{n=(+localStorage.getItem('paleta')||0)%palettes.length}catch{}
+try{n=(+localStorage.getItem('paleta')||0)%palettes.length;if(palettes[n].s)n=0}catch{} // la deschidere, pagina nu pornește într-un stil cu scenă
 set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 </script>
 </head>
@@ -89,7 +82,7 @@ set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 <script>
 {
 const o=document.getElementById('o'),p=document.getElementById('p');
-// ── Stilurile cu scenă proprie: Osaka Jade, Terminal, FoxPro. Fiecare are paleta, fundalul și animația lui.
+// ── Stilurile cu scenă proprie: Terminal, Osaka Jade (ploaie și oraș), Houston. Fiecare are paleta, fundalul și animația lui.
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const MONO='ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -139,17 +132,30 @@ const signature={
       const u=put(A,'o',co),v=put(B,'+',cp),e=t<.55&&(v||u);if(e)x.fillRect(e[0]+cw*.6,e[1]-ch/2,cw*.8,ch);
     });
   },
-  // semnul se stinge și revine în trepte, ca blocurile din modul text
-  fox(){
-    const q=12.5,M=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],A=[],B=[];
-    for(let j=0;j<H/q;j++)for(let i=0;i<W/q;i++){const x=(i+.5)*q,y=(j+.5)*q;(inO(x,y)?A:inP(x,y)?B:[]).push([x,y,(M[(j%4)*4+i%4]+.5)/16,((i>>2)*37+(j>>2)*61)%17/17])}
-    paintOn(2000,(x,t,co,cp)=>{
-      const put=(l,c)=>{x.fillStyle=c;x.beginPath();for(const[px,py,m,r]of l){const s=px/W*.2+r*.12,f=t<.5?1-(t-.06-s*.7)/.2:(t-.5-s*.7)/.2;if(Math.round(Math.min(1,Math.max(0,f))*4)/4>m)x.rect(px-q/2,py-q/2,q+.5,q+.5)}x.fill()};
-      put(A,co);put(B,cp);
+  // „o” devine orbita, „+” ținta de andocare; conturul se aliniază, apoi semnul se umple la loc
+  houston(){
+    paintOn(4200,(x,t,co,cp)=>{
+      const step=(a,b)=>io((t-a)/(b-a)),base=x.globalAlpha,f=1-step(.03,.15)+step(.8,.93),lit=step(.1,.17)*(1-step(.88,.95)),ring=(r,w,a0=0,a1=7)=>{x.lineWidth=w;x.beginPath();x.arc(350,350,r,a0,a1);x.stroke()};
+      const lock=t>.72?Math.max(0,1-(t-.72)/.12):0;
+      // „o”: conturul, gradațiile și orbita, cu un punct care o parcurge de două ori
+      x.strokeStyle=co;x.globalAlpha=base*lit;ring(346,8);ring(124,8);
+      x.globalAlpha=base*lit*.55;x.lineWidth=5;x.beginPath();for(let k=0;k<48;k++){const a=k*Math.PI/24,r=k%12?k%4?318:308:290;x.moveTo(350+Math.cos(a)*334,350+Math.sin(a)*334);x.lineTo(350+Math.cos(a)*r,350+Math.sin(a)*r)}x.stroke();
+      x.setLineDash([6,20]);ring(222,5);x.setLineDash([]);
+      const g=-Math.PI/2+step(.12,.8)*Math.PI*4;x.lineCap='round';for(let k=0;k<30;k++){x.globalAlpha=base*lit*.5*(1-k/30);ring(222,30-k*.7,g-(k+1)*.045,g-k*.045)}x.lineCap='butt';
+      x.globalAlpha=base*lit;x.fillStyle=co;x.beginPath();x.arc(350+Math.cos(g)*222,350+Math.sin(g)*222,32,0,7);x.fill();
+      if(f>0){x.globalAlpha=base;ring(235,230*Math.min(1,f))}
+      // „+”: ținta fixă și conturul care se aliniază cu ea, din trei corecții
+      const c1=1-step(.18,.34)*.55-step(.4,.52)*.3-step(.6,.7)*.15,shape=(w,c,dx,dy,rot,s)=>{x.save();x.translate(1170+dx,350+dy);x.rotate(rot);x.scale(s,s);x.translate(-1170,-350);x.lineWidth=w;x.strokeStyle=c;x.stroke(PLUS);x.restore()};
+      x.globalAlpha=base*lit*(.4+.6*(1-c1));x.setLineDash(c1>.01?[22,16]:[]);shape(8,cp,0,0,0,.985);x.setLineDash([]);
+      if(c1>.001){x.globalAlpha=base*lit*.95*step(.14,.2);shape(9,co,c1*70,-c1*46,c1*.7,.985+c1*.16)}
+      x.globalAlpha=base*lit*.8;x.strokeStyle=cp;x.lineWidth=5;x.beginPath();x.moveTo(1130,350);x.lineTo(1210,350);x.moveTo(1170,310);x.lineTo(1170,390);x.stroke();
+      if(lock){x.globalAlpha=base*lock*.9;shape(10+16*lock,co,0,0,0,1)}
+      if(f>0){x.globalAlpha=base;x.save();x.beginPath();x.arc(1170,350,410*Math.min(1,f),0,7);x.clip();x.fillStyle=cp;x.fill(PLUS);x.restore()}
     });
   },
 };
-// ── Osaka Jade: oraș în ceață, pe trei planuri, cu trafic aerian și ploaie fină
+signature.ploaie=signature.osaka;
+// ── Osaka Jade, orașul: în ceață, pe trei planuri, cu trafic aerian și ploaie fină
 const city=(()=>{
   const c=el('canvas'),x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),J='45,213,183',hue=[J,J,'80,148,117','193,196,151','255,83,69'];
   let id,off,on=false,w,h,d,key,planes,puff,rain,fog,cars,glow,last;
@@ -192,8 +198,29 @@ const city=(()=>{
     if(v){document.body.prepend(c);size();last=0;if(calm.matches)draw(1,0);else id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1)}
     else{c.style.opacity=0;if(!calm.matches)id=requestAnimationFrame(step);off=setTimeout(()=>{cancelAnimationFrame(id);c.remove()},750)}};
 })();
+// ── Osaka Jade, ploaia: reflexii de neon pe asfaltul ud
+const wet=(()=>{
+  const c=el('canvas'),x=c.getContext('2d');let id,on=false,w,h,bars,rain,last;
+  c.className='fundal';c.setAttribute('aria-hidden',true);
+  const R=(a,b)=>a+Math.random()*(b-a),hue=['45,213,183','45,213,183','80,148,117','193,196,151','255,83,69'];
+  const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight;const n=Math.round(Math.max(9,Math.min(26,w/48)));
+    bars=Array.from({length:n},(_,i)=>({x:(i+R(.1,.9))*w/n,w:R(5,Math.min(46,w/14)),h:R(.16,.5)*h,c:hue[Math.random()*(i%4?4:5)|0],a:R(.1,.26),p:R(0,6),s:R(.4,1.5)}));
+    rain=Array.from({length:Math.round(Math.min(130,w*h/7500))},()=>({x:R(0,w),y:R(0,h),l:R(14,46),v:R(9,19),a:R(.08,.3)}))};
+  const draw=(t,dt)=>{x.clearRect(0,0,w,h);
+    for(const b of bars){const a=b.a*(.72+.28*Math.sin(t*b.s+b.p)),g=x.createLinearGradient(0,h,0,h-b.h);g.addColorStop(0,`rgba(${b.c},${a})`);g.addColorStop(.35,`rgba(${b.c},${a*.55})`);g.addColorStop(1,`rgba(${b.c},0)`);x.fillStyle=g;
+      for(let y=h-b.h;y<h;y+=7){const d=(y-(h-b.h))/b.h,o=(Math.sin(y*.21+t*2*b.s+b.p)+Math.sin(y*.57-t*3*b.s))*b.w*.09*d;x.fillRect(b.x-b.w/2+o,y,b.w*(.55+.45*d),5)}}
+    for(const r of rain){r.y+=r.v*dt;if(r.y>h){r.y=-r.l;r.x=R(0,w)}x.fillStyle=`rgba(140,211,203,${r.a})`;x.fillRect(r.x,r.y,1,r.l)}};
+  const step=n=>{const dt=Math.min(3,(n-(last||n))/16.7);last=n;draw(n/1000,dt);id=requestAnimationFrame(step)};
+  let off;addEventListener('resize',()=>{if(on&&(innerWidth!==w||Math.abs(innerHeight-h)>120)){size();draw(1,0)}});
+  return v=>{if(v===on)return;on=v;clearTimeout(off);cancelAnimationFrame(id);
+    if(v){document.body.prepend(c);size();last=0;if(calm.matches)draw(1,0);else id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1)}
+    else{c.style.opacity=0;if(!calm.matches)id=requestAnimationFrame(step);off=setTimeout(()=>{cancelAnimationFrame(id);c.remove()},750)}};
+})();
+// uscatul (Natural Earth, 110m) pe o rețea de 6400 de puncte egal distribuite, câte un bit de punct
+const LAND='AACAhJAAEBICAkLAABkKIAdi7EDMHJl5M/Ft7r3dv7/y9v//ytrdeyt/f+WtvL2Vsfv3Vt7Oykq5OykzZ+Sk3JyQn3NzemZOyO2ZOTU/p+bm3Jyc23Nzem5Oz8m5OT0np+bmnJyak1Nze25Ozcm5OTU3p2Zk3Iyek1Mzak5OzOkYGTknJ2ZUjIyYUzNyYk5Ozak5OTGjJuRUjJiYU1Nyck5OyYkZMTUjJuT0jJiSURNiakZMyKgJMSWjp2TUnJiSUVNiSk5NyakpMSWnpuTUlJKSU1BiSkpJySkpJSWnpERUlJKSU1BqKkpJgSkpJQWlpFSUlJICU1JKCkpJoSEhJQWkpFAQkJICQ0JKCkhNoSEoNRWEpFAQkJoCQkBqCghJISEgNQWEohAQEJrCQlBKCAhFISEgBQWEoJAQEAJCQkAKKAhFISEgJBSEgJBQEAIKQkFIKggBZaEgJRSEgpJQEAKKQkBJKAgABaGgBBUEgJJUVAAKAkEBKAgABaGoABUEogJUUAAKAlEBKgpABaCoABQEoiJUVAAKQFEBKihEBaCgCBQQoiJQVAQKSEERKigGBeSgCBQQggJyUAwKSEEBKCAGBaSgCBQQggJQUAAKSEEBKCAEBaCgABwQggJQUAAKSEEBKCAERaCgCBSRggJQQACKQkEBKCAEBaCgCBSFggJQZACKQkERKCoBRaDICBSFgiJQRACKQBERKApBRaCICBSBIiJQFISKQBERKApBRaAICBWBIiJQFISKQBEQKAJFRKAICBWBIiBQBISIQBEQKAJFQKAICBGBIiBQBIyAQBEQIAJEQKAACAGBAiBAAAiAAAEQAgAEQIAAEAABAiAAAAiEAAEgAAAEQgAAEAAAAAAAAAgEAAAgAAAAQAAAEAAAAAAAAAgAAAAgAAAAAEAAAAAAAEAAAAAAAAAgAAAAgAAAAAAAAEAAAAAAAAAAAAAAgAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAEFICQkpISSkpLaWntfSUltbzc35ez+/5fb2/5/f3//8=';
 // ── Scenele: pornesc odată cu stilul și întorc funcția care le oprește
 const scene={
+  ploaie(){wet(true);return()=>wet(false)},
   osaka(){city(true);return()=>city(false)},
   terminal(p){
     const pre=el('pre'),all=['$ whoami','other things','','$ ls','apps/         games/','consulting/   infrastructure/','devices/','','$ make','building things...','','$ date --site','soon'].join('\n');p.append(pre);let i=0,id;
@@ -204,16 +231,45 @@ const scene={
       const cmd=all[all.lastIndexOf('\n',i-1)+1]==='$',line=all.slice(i).split('\n')[0];
       i+=cmd?1:line.length+1;tx.data=all.slice(0,i);id=setTimeout(type,cmd?70+Math.random()*60:260)};
     id=setTimeout(type,500);return()=>clearTimeout(id)},
-  fox(p){
-    const bar=el('div','fbar'),st=el('div','fst');bar.setAttribute('aria-hidden',true);st.setAttribute('aria-hidden',true);
-    for(const m of['File','Edit','Database','Record','Program','Window']){const s=el('span');s.append(el('b',0,m[0]),m.slice(1));bar.append(s)}
-    for(const m of['Command','THINGS','Rec: 1/2'])st.append(el('span',0,m));document.body.append(bar,st);
-    const win=(t,c)=>{const d=el('div','fw '+c);d.append(el('div','ft',t));p.append(d);return d};
-    const g=el('div','fg');for(const c of['Name','For','Status','Apps','weekdays','soon','Games','weekend','soon'])g.append(el('span',0,c));win('THINGS','fb').append(g);
-    const q=el('pre',0,'USE things\nBROWSE\n');q.append(el('span','cur','▂'));win('Command','fc').append(q);
-    let r=0;const row=()=>{[...g.children].forEach((s,i)=>s.classList.toggle('on',(i/3|0)===r+1));st.lastChild.textContent=`Rec: ${r+1}/2`};row();
-    const id=calm.matches?0:setInterval(()=>{r^=1;row()},1600);
-    return()=>{clearInterval(id);bar.remove();st.remove()}},
+  houston(p){ // globul: uscatul din puncte, ziua și noaptea după ora UTC reală, „o” pe orbită, „+” la stațiile de la sol
+   const c=el('canvas'),x=c.getContext('2d'),pre=el('pre');p.append(pre);c.className='fundal';c.setAttribute('aria-hidden',true);document.body.prepend(c);
+   const P=palettes.find(q=>q.s==='houston'),I=P.i,O=P.o,D=Math.PI/180,raw=atob(LAND),pts=[],N=6400;
+   const vec=(la,lo)=>[Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D),Math.cos(la*D)*Math.cos(lo*D)];
+   for(let i=0;i<N;i++)if(raw.charCodeAt(i>>3)>>(i&7)&1){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=((i*137.50776405)%360)*D;pts.push([r*Math.sin(a),y,r*Math.cos(a)])}
+   const ST=[['BUCHAREST',vec(44.4,26.1)],['HOUSTON',vec(29.6,-95.1)],['CANBERRA',vec(-35.4,149)],['MADRID',vec(40.4,-4.2)]];
+   let ct,st,w,h,d,R,X0,Y0,key,id,last=0,txt=0,t0,stars;
+   const box=()=>[...document.querySelectorAll('.name,h2,.jos span')].map(e=>e.getBoundingClientRect()).filter(q=>q.width).map(q=>[q.left-10,q.top-8,q.right+10,q.bottom+8]);
+   const size=()=>{w=innerWidth;h=innerHeight;key=w+'x'+h;d=Math.min(devicePixelRatio||1,w<700?1.5:2);c.width=w*d;c.height=h*d;const m=w<700,tilt=m?.08:.36;ct=Math.cos(tilt);st=Math.sin(tilt);R=m?w*.78:Math.min(h*.66,w*.38);X0=m?w*.62:w*.72;Y0=h-R*.12;if(m){const q=document.querySelector('h2').getBoundingClientRect();Y0=R+Math.min(q.width?q.bottom+scrollY+R*.15:h,h-R*.62)} // pe telefon, globul răsare sub headline
+   
+     stars=Array.from({length:Math.round(w*h/9000)},()=>[Math.random()*w,Math.random()*h,Math.random()*.35+.08])};
+   const draw=n=>{
+    const s=(n-(t0??=n))/1000,rot=(s*4-34)*D,cr=Math.cos(rot),sr=Math.sin(rot),now=new Date(),ut=now.getUTCHours()+now.getUTCMinutes()/60,day=(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-Date.UTC(now.getUTCFullYear(),0,0))/864e5;
+    const sun=vec(-23.44*Math.cos((day+10)/365.24*6.2832),(12-ut)*15);
+    const view=(v,k=1)=>{const a=v[0]*cr+v[2]*sr,b=v[2]*cr-v[0]*sr;return[X0+a*R*k,Y0-(v[1]*ct-b*st)*R*k,(v[1]*st+b*ct)*k]};
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.fillStyle=I;for(const[a,b,k]of stars){x.globalAlpha=k;x.fillRect(a,b,1.2,1.2)}
+    x.globalAlpha=1;const g=x.createRadialGradient(X0,Y0,R*.9,X0,Y0,R*1.16);g.addColorStop(0,'rgba(120,170,210,0)');g.addColorStop(.38,'rgba(120,170,210,.2)');g.addColorStop(1,'rgba(120,170,210,0)');x.fillStyle=g;x.fillRect(X0-R*1.2,Y0-R*1.2,R*2.4,R*2.4);
+    x.fillStyle='#0A111C';x.beginPath();x.arc(X0,Y0,R,0,7);x.fill();x.strokeStyle=I;x.lineWidth=1;x.globalAlpha=.3;x.stroke();
+    x.globalAlpha=.1;x.beginPath();const line=f=>{let up=true;for(let k=0;k<=72;k++){const q=view(f(k*5));if(q[2]>0){x[up?'moveTo':'lineTo'](q[0],q[1]);up=false}else up=true}};
+    for(let k=-60;k<=60;k+=30)line(a=>vec(k,a));for(let k=0;k<180;k+=30)line(a=>{const v=vec(a,k);return v});x.stroke();
+    const B=box(),L=[[],[],[],[]],z=Math.max(1.5,R*.0092);
+    for(const v of pts){const q=view(v);if(q[2]<.02||q[1]>h+4||q[0]>w+4||q[0]<-4)continue;const lit=v[0]*sun[0]+v[1]*sun[1]+v[2]*sun[2]>-.05,t=B.some(b=>q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3]);L[t?0:!lit?1:q[2]<.35?2:3].push(q)}
+    L.forEach((l,k)=>{x.globalAlpha=[.14,.36,.55,.85][k];x.fillStyle=I;x.beginPath();for(const q of l){const r=z*(.55+.45*q[2]);x.rect(q[0]-r/2,q[1]-r/2,r,r)}x.fill()});
+    // orbita, înclinată la 51,6°
+    const inc=51.6*D,orb=u=>[Math.cos(u)*Math.cos(.25)-Math.sin(u)*Math.cos(inc)*Math.sin(.25),Math.sin(u)*Math.sin(inc),Math.cos(u)*Math.sin(.25)+Math.sin(u)*Math.cos(inc)*Math.cos(.25)],K=1.13,hid=q=>q[2]<0&&Math.hypot(q[0]-X0,q[1]-Y0)<R,U=s*.26+.45;
+    x.strokeStyle=I;x.globalAlpha=.3;x.setLineDash([3,6]);x.beginPath();let up=true;for(let k=0;k<=180;k++){const q=view(orb(k*Math.PI/90),K);if(hid(q))up=true;else{x[up?'moveTo':'lineTo'](q[0],q[1]);up=false}}x.stroke();x.setLineDash([]);
+    const o=orb(U),q=view(o,K),near=ST.map(([m,v])=>[m,v,v[0]*o[0]+v[1]*o[1]+v[2]*o[2]]).sort((a,b)=>b[2]-a[2])[0],on=near[2]>.8,f=w<700?.8:1;
+    for(const[m,v]of ST){const e=view(v);if(e[2]<.05||B.some(b=>e[0]>b[0]-8&&e[0]<b[2]+8&&e[1]>b[1]-8&&e[1]<b[3]+8))continue;const a=on&&m===near[0],r=(a?9:7)*f,T=2.6*f;x.globalAlpha=1;x.fillStyle=a?O:I;x.fillRect(e[0]-r,e[1]-T/2,2*r,T);x.fillRect(e[0]-T/2,e[1]-r,T,2*r);
+     if(a&&!hid(q)){x.strokeStyle=O;x.lineWidth=1.4;x.globalAlpha=.75;x.beginPath();x.moveTo(e[0],e[1]);x.lineTo(q[0],q[1]);x.stroke();const u=s*.8%1;x.globalAlpha=1-u;x.beginPath();x.arc(e[0],e[1],r+u*26*f,0,7);x.stroke()}}
+    const T=(a,b)=>B.some(q=>a>q[0]&&a<q[2]&&b>q[1]&&b<q[3])?.25:1; // peste texte, „o” se stinge
+   x.strokeStyle=O;x.lineCap='round';for(let k=0;k<26;k++){const a=view(orb(U-k*.022),K),b=view(orb(U-(k+1)*.022),K);if(hid(a)||hid(b))continue;x.globalAlpha=.6*(1-k/26)*T(a[0],a[1]);x.lineWidth=(3-k*.08)*f;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+    if(!hid(q)){x.globalAlpha=T(q[0],q[1]);x.fillStyle=P.g;x.lineWidth=6*f;x.beginPath();x.arc(q[0],q[1],9*f,0,7);x.fill();x.stroke()}
+    if(n-txt>240||!txt){txt=n||1;const la=Math.asin(o[1])/D,lo=Math.atan2(o[0],o[2])/D,F=(v,a,b)=>Math.abs(v).toFixed(1).padStart(5)+(v<0?b:a),r=(a,b)=>a.padEnd(10)+b+'\n';
+     pre.textContent=r('UTC',now.toISOString().slice(11,19))+r('LAT',F(la,'N','S'))+r('LON',F(lo,'E','W'))+r('SIGNAL',on?near[0]:'--')+'\n'+r('APPS','GO')+r('GAMES','GO')+r('SITE','SOON')}
+   };
+   const rs=()=>{if(key!==innerWidth+'x'+innerHeight&&(innerWidth!==w||Math.abs(innerHeight-h)>120)){size();draw(last||performance.now())}};
+   const step=n=>{id=requestAnimationFrame(step);if(n-last<30)return;last=n;draw(n)};
+   pre.textContent='\n'.repeat(8)+' ';size();addEventListener('resize',rs);if(calm.matches)t0=performance.now()-2500;draw(performance.now());if(!calm.matches)id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1);
+   return()=>{removeEventListener('resize',rs);cancelAnimationFrame(id);c.style.opacity=0;setTimeout(()=>c.remove(),750)}},
 };
 let leave,shown='';
 const stage=s=>{if(s===shown)return;leave?.();leave=null;shown=s;const p=document.getElementById('panou');p.replaceChildren();document.body.dataset.stil=s;if(s)leave=scene[s](p)};
