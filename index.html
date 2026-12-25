@@ -44,12 +44,27 @@ footer{margin-top:auto;border-top:3px solid;padding-top:20px}
 footer p{margin:0}.jos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.02em}.firma{margin-top:14px!important;font-size:13px;line-height:1.7;max-width:110ch}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px;}
 @media(min-width:900px){main{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto}h2{align-self:end;justify-self:end;font-size:clamp(28px,3.3vw,46px)}footer{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#mark{position:relative}
+.fundal{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .7s}
+#panou,.fbar,.fst{font:500 14px/1.5 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+#panou:empty{display:none}#panou pre{margin:0;font:inherit;white-space:pre-wrap}[data-stil=terminal] #panou{min-height:336px}
+main{position:relative}@media(min-width:900px){#panou{position:absolute;top:clamp(28px,5vw,72px);right:clamp(20px,5vw,72px);width:min(38%,480px);font-size:16px}}
+.cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+[data-stil=osaka] footer{border-color:transparent}
+[data-stil=terminal]::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+[data-stil=fox]{position:relative}[data-stil=fox] main{padding-top:max(48px,5vw);padding-bottom:max(48px,5vw)}
+.fbar,.fst{position:absolute;left:0;right:0;height:24px;line-height:24px;padding:0 clamp(8px,5vw,72px);background:#AAAAAA;color:#000;display:flex;gap:clamp(10px,3vw,28px);overflow:hidden;white-space:nowrap}
+.fbar{top:0}.fbar b{color:#AA0000;font-weight:inherit}.fst{bottom:0;justify-content:space-between}
+.fw{position:relative;border:4px double #FFFFFF;color:#FFFFFF;background:#00AAAA;box-shadow:10px 10px 0 rgba(0,0,0,.55);padding:14px 12px 10px}
+.ft{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#00AAAA;padding:0 8px;line-height:22px}
+.fb{color:#000;border-color:#000}.fg{display:grid;grid-template-columns:1fr 1.3fr 1fr}.fg span{padding:2px 6px;border-right:1px solid #000}.fg span:nth-child(3n){border:0}.fg span:nth-child(-n+3){border-bottom:1px solid #000}.fg .on{background:#000;color:#FFFF55}
+.fc{margin:26px 0 12px 22%;background:#0000AA}.fc .ft{background:#0000AA}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>
 // paleta salvată se pune înainte de primul desen, ca pagina să nu clipească la încărcare
-// g = fundal, i = text și „+”, o = „o”
-const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D"}];
+// g = fundal, i = text și „+”, o = „o”, s = stilul cu scenă proprie
+const palettes=[{"g": "#D8DCE4", "i": "#24262F", "o": "#C21E5B"}, {"g": "#C21E5B", "i": "#FFFFFF", "o": "#FFC4D8"}, {"g": "#111C18", "i": "#C1C497", "o": "#2DD5B7", "s": "osaka"}, {"g": "#B8E6D0", "i": "#10322B", "o": "#C72C55"}, {"g": "#14233F", "i": "#FAF7F2", "o": "#FF9360"}, {"g": "#FFC9A8", "i": "#3A1420", "o": "#1F5FBF"}, {"g": "#140C02", "i": "#FFC15A", "o": "#FF8A00", "s": "terminal"}, {"g": "#143A2C", "i": "#F6F1DF", "o": "#F2D21B"}, {"g": "#C9B8F5", "i": "#241640", "o": "#B3261E"}, {"g": "#111111", "i": "#FFFFFF", "o": "#7C9BFF"}, {"g": "#FF7A33", "i": "#241019", "o": "#7A1F8F"}, {"g": "#0000AA", "i": "#FFFFFF", "o": "#FFFF55", "s": "fox"}, {"g": "#0B5563", "i": "#F3F7EE", "o": "#FFB627"}, {"g": "#FAF7F2", "i": "#14233F", "o": "#C74E1B"}, {"g": "#5B2BD9", "i": "#FFFFFF", "o": "#B8F25A"}, {"g": "#F2D21B", "i": "#143A2C", "o": "#A3195B"}, {"g": "#5A1226", "i": "#FBE9E2", "o": "#FF8FA3"}, {"g": "#A9D3F5", "i": "#10243E", "o": "#BF3A1C"}, {"g": "#1747FF", "i": "#FFFFFF", "o": "#FFD84D"}];
 let n=0;
 const set=(k,v)=>document.documentElement.style.setProperty('--'+k,v);
 const ground=c=>{set('g',c);document.querySelector('meta[name=theme-color]').content=c};
@@ -65,6 +80,7 @@ set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 </button>
 <h1><span class="sr">Other Things</span><svg class="name" viewBox="0 -790 5820 1010" aria-hidden="true"><path d="M321.2 10Q238.5 10 173.7 -25.8Q108.9 -61.6 71.6 -123.6Q34.3 -185.7 34.3 -265.9Q34.3 -346 71.6 -408.1Q108.9 -470.2 173.7 -506Q238.5 -541.7 321.2 -541.7Q403.5 -541.7 468 -506Q532.6 -470.2 569.6 -408.1Q606.6 -346 606.6 -265.9Q606.6 -185.7 569.6 -123.6Q532.6 -61.6 468 -25.8Q403.5 10 321.2 10ZM321.2 -127.6Q356.7 -127.6 384.8 -145.7Q412.9 -163.7 428.8 -195Q444.6 -226.4 444.2 -265.9Q444.6 -306.4 428.8 -337.7Q412.9 -369 384.8 -386.8Q356.7 -404.7 321.2 -404.7Q285.1 -404.7 256.8 -386.6Q228.5 -368.6 212.4 -337.3Q196.2 -306 196.7 -265.9Q196.2 -226.4 212.4 -195Q228.5 -163.7 256.8 -145.7Q285.1 -127.6 321.2 -127.6ZM725.6 0V-665.3H886V0ZM631.5 -390.6V-530.7H988.5V-390.6ZM1049.9 0V-740H1207.4V-422.7L1175 -410.7Q1185.6 -447.5 1214.3 -477Q1243 -506.5 1283 -524.1Q1323 -541.7 1366.8 -541.7Q1426.8 -541.7 1467.9 -517.4Q1509.1 -493 1529.9 -444.7Q1550.8 -396.4 1550.8 -325.7V0H1390.4V-313Q1390.4 -344.8 1381.2 -366Q1372.1 -387.1 1353.4 -397.5Q1334.7 -407.8 1308.1 -407Q1286.7 -407 1268.9 -400.3Q1251 -393.7 1238 -381.3Q1225 -368.9 1217.6 -353Q1210.3 -337.1 1210.3 -318V0H1130.6Q1103.2 0 1083 0Q1062.9 0 1049.9 0ZM1907.9 10Q1820 10 1754.9 -25.4Q1689.8 -60.7 1654 -122.2Q1618.3 -183.6 1618.3 -263.3Q1618.3 -324.2 1638.3 -375.2Q1658.3 -426.2 1694.3 -463.7Q1730.4 -501.2 1779.9 -521.7Q1829.4 -542.2 1888 -542.2Q1943.6 -542.2 1990.2 -522.1Q2036.7 -502 2070.7 -466Q2104.6 -430 2122.7 -380.9Q2140.8 -331.8 2139.2 -274L2138.2 -231.1H1714.9L1691.9 -320.6H2007.8L1990.6 -301.9V-322.4Q1989.3 -347.4 1975.7 -366.8Q1962.2 -386.2 1940.1 -397.1Q1918 -408.1 1890.3 -408.1Q1850.6 -408.1 1823.4 -392.5Q1796.2 -376.9 1782 -347.4Q1767.9 -318 1767.9 -275.5Q1767.9 -231.4 1786.6 -198.6Q1805.3 -165.9 1840.7 -147.9Q1876.1 -129.9 1925.4 -129.9Q1959.2 -129.9 1985.8 -139.8Q2012.4 -149.6 2042.8 -173.9L2118.3 -67.6Q2086.9 -40.7 2051.8 -23.8Q2016.7 -7 1980.5 1.5Q1944.3 10 1907.9 10ZM2210.9 0V-530.7H2363.1L2370 -358.3L2339.9 -391.4Q2352 -434 2379.4 -468.1Q2406.7 -502.3 2444.1 -522Q2481.5 -541.7 2523.1 -541.7Q2540.7 -541.7 2556.4 -539Q2572.2 -536.3 2584.7 -532.3L2541 -355.4Q2530.2 -361.6 2511.7 -366.5Q2493.1 -371.5 2472.8 -371.5Q2451 -371.5 2432.2 -363.8Q2413.5 -356.2 2400.1 -342Q2386.8 -327.8 2379.2 -308.8Q2371.7 -289.7 2371.7 -265.9V0ZM2969.6 0V-665.3H3130V0ZM2875.5 -390.6V-530.7H3232.5V-390.6ZM3293.9 0V-740H3451.4V-422.7L3419 -410.7Q3429.6 -447.5 3458.3 -477Q3487 -506.5 3527 -524.1Q3567 -541.7 3610.8 -541.7Q3670.8 -541.7 3711.9 -517.4Q3753.1 -493 3773.9 -444.7Q3794.8 -396.4 3794.8 -325.7V0H3634.4V-313Q3634.4 -344.8 3625.2 -366Q3616.1 -387.1 3597.4 -397.5Q3578.7 -407.8 3552.1 -407Q3530.7 -407 3512.9 -400.3Q3495 -393.7 3482 -381.3Q3469 -368.9 3461.6 -353Q3454.3 -337.1 3454.3 -318V0H3374.6Q3347.2 0 3327 0Q3306.9 0 3293.9 0ZM3907.8 0V-530.7H4068.2V0ZM3987.7 -635.8Q3942.6 -635.8 3917.4 -657.4Q3892.3 -679 3892.3 -718.6Q3892.3 -755.1 3917.9 -778.3Q3943.6 -801.4 3987.7 -801.4Q4032.7 -801.4 4057.9 -779.8Q4083.1 -758.2 4083.1 -718.6Q4083.1 -682.2 4057.4 -659Q4031.7 -635.8 3987.7 -635.8ZM4187.9 0V-530.7H4339.7L4345.4 -422.7L4313 -410.7Q4323.6 -447.5 4352.3 -477Q4381 -506.5 4421 -524.1Q4461 -541.7 4504.8 -541.7Q4564.8 -541.7 4605.9 -517.4Q4647.1 -493 4667.9 -444.7Q4688.8 -396.4 4688.8 -325.7V0H4528.4V-313Q4528.4 -344.8 4519.2 -366Q4510.1 -387.1 4491.4 -397.5Q4472.7 -407.8 4446.1 -407Q4424.7 -407 4406.9 -400.3Q4389 -393.7 4376 -381.3Q4363 -368.9 4355.6 -353Q4348.3 -337.1 4348.3 -318V0H4268.6Q4241.2 0 4221 0Q4200.9 0 4187.9 0ZM5035.9 230Q4970.7 230 4906.6 211.1Q4842.5 192.1 4802.2 161.8L4858 49.7Q4879.1 64.1 4904.4 74.7Q4929.7 85.4 4957.7 91Q4985.6 96.7 5015.2 96.7Q5065.6 96.7 5098 81.8Q5130.4 67 5146.3 36.6Q5162.1 6.2 5162.1 -40.1V-129L5192.6 -123.8Q5185.9 -91 5158.7 -64Q5131.5 -36.9 5091.1 -20.6Q5050.6 -4.4 5006.5 -4.4Q4933.8 -4.4 4877.6 -37.8Q4821.4 -71.3 4788.8 -130.5Q4756.3 -189.7 4756.3 -268.2Q4756.3 -348.3 4788.3 -409.8Q4820.4 -471.3 4876 -506.5Q4931.6 -541.7 5002.3 -541.7Q5032.3 -541.7 5059.8 -535.1Q5087.2 -528.5 5110.6 -516.7Q5134.1 -504.9 5152.5 -489.5Q5170.9 -474.1 5182.6 -456.1Q5194.3 -438.1 5197.9 -419.2L5165 -410.6L5171.3 -530.7H5323.1V-43.5Q5323.1 21.8 5303.5 72.6Q5283.8 123.4 5246.5 158.6Q5209.2 193.9 5156.1 211.9Q5102.9 230 5035.9 230ZM5040.5 -128.1Q5079.1 -128.1 5107.7 -145.3Q5136.2 -162.6 5151.4 -193.7Q5166.7 -224.8 5166.7 -267Q5166.7 -309.3 5151.2 -340.9Q5135.8 -372.5 5107.4 -389.7Q5079.1 -407 5040.5 -407Q5002.2 -407 4974.2 -389.5Q4946.2 -372 4930.7 -340.4Q4915.2 -308.8 4915.2 -267Q4915.2 -225.2 4930.7 -193.9Q4946.2 -162.6 4974.2 -145.3Q5002.2 -128.1 5040.5 -128.1ZM5611.4 10Q5533.4 10 5473.8 -15Q5414.2 -40 5378.6 -82.1L5476.2 -165.7Q5507.3 -134.7 5546.3 -120.4Q5585.2 -106 5620.4 -106Q5633.9 -106 5644.8 -108.8Q5655.7 -111.6 5663.1 -117.4Q5670.6 -123.2 5674.6 -130.9Q5678.6 -138.5 5678.6 -148.3Q5678.6 -168 5661.3 -178.8Q5651.9 -184.1 5631 -191.2Q5610.1 -198.2 5576.6 -206.7Q5529.5 -218.8 5495.1 -235.5Q5460.7 -252.2 5439 -273.9Q5418.8 -294.6 5408.1 -320.3Q5397.3 -345.9 5397.3 -377.5Q5397.3 -415.1 5414.4 -445.2Q5431.5 -475.3 5461.3 -496.9Q5491.1 -518.6 5529.4 -530.2Q5567.6 -541.7 5608.9 -541.7Q5652.8 -541.7 5692.7 -532Q5732.7 -522.3 5767.4 -504.2Q5802.1 -486 5828.9 -461.2L5744.6 -367.5Q5726.8 -383.6 5704.3 -397.2Q5681.8 -410.9 5657.9 -419.2Q5634 -427.5 5613.9 -427.5Q5598.6 -427.5 5587.1 -424.9Q5575.5 -422.3 5567.8 -416.9Q5560 -411.5 5556 -403.8Q5552 -396.1 5552 -386.3Q5552.4 -376.1 5557.7 -367.2Q5562.9 -358.3 5573.4 -352Q5583.3 -346.3 5605 -338.5Q5626.7 -330.6 5665.3 -320.3Q5712.4 -307.3 5746.1 -291Q5779.7 -274.6 5799.9 -252.9Q5816.4 -235.6 5824.4 -213.5Q5832.4 -191.4 5832.4 -164.9Q5832.4 -114.2 5803.5 -74.7Q5774.6 -35.2 5724.7 -12.6Q5674.8 10 5611.4 10Z"/></svg></h1>
 </header>
+<div id="panou" aria-hidden="true"></div>
 <h2>Useful apps for weekdays<br>Games for the weekend</h2>
 <footer>
 <p class="jos"><span class="soon">Soon</span><span>Seriously building things.</span></p>
@@ -73,11 +89,139 @@ set('i',palettes[n].i);set('o',palettes[n].o);ground(palettes[n].g);
 <script>
 {
 const o=document.getElementById('o'),p=document.getElementById('p');
+// ── Stilurile cu scenă proprie: Osaka Jade, Terminal, FoxPro. Fiecare are paleta, fundalul și animația lui.
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const MONO='ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const io=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// pânza animațiilor: stă peste semn, cu margine, și există doar cât rulează o animație
+const PAD=300,W=1520,H=700,PLUS=new Path2D('M1050 40Q1050 0 1090 0H1250Q1290 0 1290 40V230H1480Q1520 230 1520 270V430Q1520 470 1480 470H1290V660Q1290 700 1250 700H1090Q1050 700 1050 660V470H860Q820 470 820 430V270Q820 230 860 230H1050Z');
+const inO=(x,y)=>{const d=Math.hypot(x-350,y-350);return d<350&&d>120};
+const inP=(x,y)=>(x>820&&x<1520&&y>230&&y<470)||(x>1050&&x<1290&&y>0&&y<700);
+const solid=(x,co,cp)=>{x.strokeStyle=co;x.lineWidth=230;x.beginPath();x.arc(350,350,235,0,7);x.stroke();x.fillStyle=cp;x.fill(PLUS)};
+let halt=()=>{};
+const paintOn=(dur,draw)=>{ // draw(ctx, t 0…1, culoare „o”, culoare „+”)
+  const O=document.getElementById('o'),svg=O.ownerSVGElement,box=svg.parentNode,c=el('canvas'),k=svg.clientWidth/W,S=k*Math.min(devicePixelRatio||1,2);
+  c.width=(W+2*PAD)*S;c.height=(H+2*PAD)*S;
+  c.style.cssText=`position:absolute;left:${-PAD*k}px;top:${-PAD*k}px;width:${(W+2*PAD)*k}px;height:${(H+2*PAD)*k}px;pointer-events:none`;
+  box.append(c);
+  const x=c.getContext('2d'),co=getComputedStyle(O),cp=getComputedStyle(document.getElementById('p'));let t0,id;
+  halt=()=>{cancelAnimationFrame(id);c.remove();svg.style.opacity=''};
+  const step=now=>{
+    t0??=now;const ms=now-t0;if(ms>=dur)return halt();
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(S,0,0,S,PAD*S,PAD*S);
+    svg.style.opacity=ms>90&&ms<dur-90?0:1; // semnul real preia la capete, fără salt
+    x.globalAlpha=Math.min(1,ms/90,(dur-ms)/90);
+    draw(x,ms/dur,co.stroke,cp.fill);id=requestAnimationFrame(step);
+  };
+  id=requestAnimationFrame(step);
+};
+const signature={
+  // conturul se aprinde ca o firmă luminoasă, pâlpâie, apoi se umple
+  osaka(){
+    const lit=(t,a)=>t<a?0:t<a+.03?1:t<a+.07?.15:t<a+.1?.9:t<a+.15?.25:1;
+    paintOn(2500,(x,t,co,cp)=>{
+      const base=x.globalAlpha,fill=1-io((t-.02)/.1)+io((t-.72)/.2),out=1-io((t-.86)/.1);
+      const o=()=>{x.beginPath();x.arc(350,350,338,0,7);x.moveTo(482,350);x.arc(350,350,132,0,7);x.stroke()},p=()=>{x.save();x.translate(1170,350);x.scale(.966,.966);x.translate(-1170,-350);x.stroke(PLUS);x.restore()};
+      const tube=(f,c,a)=>{if(!a)return;x.strokeStyle=c;for(const[w,k]of[[110,.03],[94,.035],[78,.045],[64,.055],[52,.07],[40,.1],[30,.16],[20,1]]){x.lineWidth=w;x.globalAlpha=base*a*k;f()}x.strokeStyle='#fff';x.lineWidth=6;x.globalAlpha=base*a*.75*(1-Math.min(1,fill));f()};
+      if(fill>0){x.globalAlpha=base*Math.min(1,fill);solid(x,co,cp)}
+      tube(o,co,lit(t,.16)*out);tube(p,cp,lit(t,.34)*out);
+    });
+  },
+  // „o” se scrie cu litere „o”, iar „+” cu semne „+”
+  terminal(){
+    const cw=38,ch=50,A=[],B=[];for(let y=ch/2;y<H;y+=ch)for(let x=cw/2;x<W;x+=cw)(inO(x,y)?A:inP(x,y)?B:[]).push([x,y,x/W*.16+y/H*.12+Math.random()*.03]);
+    paintOn(2600,(x,t,co,cp)=>{
+      const base=x.globalAlpha,k=1-io((t-.04)/.08)+io((t-.86)/.1);
+      if(k>0){x.globalAlpha=base*Math.min(1,k);solid(x,co,cp)}
+      x.globalAlpha=base*Math.min(1,1.2-k);x.font='700 58px '+MONO;x.textAlign='center';x.textBaseline='middle';
+      const put=(l,s,c)=>{x.fillStyle=c;let cur;for(const p of l)if(t>.1+p[2]*1.4){x.fillText(s,p[0],p[1]);cur=p}return cur};
+      const u=put(A,'o',co),v=put(B,'+',cp),e=t<.55&&(v||u);if(e)x.fillRect(e[0]+cw*.6,e[1]-ch/2,cw*.8,ch);
+    });
+  },
+  // semnul se stinge și revine în trepte, ca blocurile din modul text
+  fox(){
+    const q=12.5,M=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],A=[],B=[];
+    for(let j=0;j<H/q;j++)for(let i=0;i<W/q;i++){const x=(i+.5)*q,y=(j+.5)*q;(inO(x,y)?A:inP(x,y)?B:[]).push([x,y,(M[(j%4)*4+i%4]+.5)/16,((i>>2)*37+(j>>2)*61)%17/17])}
+    paintOn(2000,(x,t,co,cp)=>{
+      const put=(l,c)=>{x.fillStyle=c;x.beginPath();for(const[px,py,m,r]of l){const s=px/W*.2+r*.12,f=t<.5?1-(t-.06-s*.7)/.2:(t-.5-s*.7)/.2;if(Math.round(Math.min(1,Math.max(0,f))*4)/4>m)x.rect(px-q/2,py-q/2,q+.5,q+.5)}x.fill()};
+      put(A,co);put(B,cp);
+    });
+  },
+};
+// ── Osaka Jade: oraș în ceață, pe trei planuri, cu trafic aerian și ploaie fină
+const city=(()=>{
+  const c=el('canvas'),x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),J='45,213,183',hue=[J,J,'80,148,117','193,196,151','255,83,69'];
+  let id,off,on=false,w,h,d,key,planes,puff,rain,fog,cars,glow,last;
+  c.className='fundal';c.setAttribute('aria-hidden',true);
+  // ferestrele și firmele luminoase ocolesc textele
+  const zone=()=>[...document.querySelectorAll('.name,h2,#mark,.jos span')].map(e=>e.getBoundingClientRect()).map(q=>[q.left,q.top+scrollY,q.right,q.bottom+scrollY].map(Math.round));
+  const size=()=>{
+    w=innerWidth;h=innerHeight;d=w>700?1:Math.min(devicePixelRatio||1,1.5);const text=zone(),z=w<700?.72:1,front=[];key=text.join();c.width=w*d;c.height=h*d;glow=[];
+    // orașul se desenează o singură dată; planurile din spate sunt mai șterse și mai înalte
+    planes=[0,1,2].map(k=>{const o=el('canvas');o.width=c.width;o.height=c.height;const y=o.getContext('2d');y.scale(d,d);
+      for(let X=-20;X<w+20;){
+        const W=R(34,[120,92,92][k])*z,H=h*R(.16,[.62,.46,.28][k]),T=h+2-H;if(k>1)front.push([X,X+W,T]);
+        y.fillStyle=['#14251f','#12211b','#0f1a16'][k];y.fillRect(X,T,W,H);y.fillStyle=`rgba(${J},${[.1,.16,.24][k]})`;y.fillRect(X,T,W,1);y.fillRect(X,T,1,H);
+        if(Math.random()<.4)y.fillRect(X+W/2,T-R(14,46),1,46);
+        const s=[7,7,9][k]*z;for(let v=T+12;v<h-6;v+=s*1.5)for(let u=X+7;u<X+W-6;u+=s)if(Math.random()<.2&&!text.some(q=>u>q[0]-6&&u<q[2]+6&&v>q[1]-6&&v<q[3]+6)){y.fillStyle=`rgba(${Math.random()<.75?J:'193,196,151'},${R(.08,.34)*(k?1:.6)})`;y.fillRect(u,v,2.5*z,3.5*z)}
+        const a=X+W-13*z,n=2+Math.random()*3|0;
+        if(k&&W>44*z&&Math.random()<.6&&a<w-10&&!text.some(q=>a>q[0]-26&&a<q[2]+26&&T+n*20*z+24*z>q[1]-14&&T<q[3]+14)){ // firme verticale cu „o” și „+”
+          const q=hue[Math.random()*5|0],r=6.5*z;y.strokeStyle=`rgba(${q},.75)`;y.lineWidth=2.6*z;
+          for(let i=0;i<n;i++){const b=T+24*z+i*20*z;y.beginPath();if(i%2){y.moveTo(a-r*.8,b);y.lineTo(a+r*.8,b);y.moveTo(a,b-r*.8);y.lineTo(a,b+r*.8)}else y.arc(a,b,r*.7,0,7);y.stroke()}
+          glow.push({k,b:T+24*z+(n-1)*20*z,x:a,y:T+24*z+(n-1)*10*z,r:46*z,c:q,p:R(0,6)})}
+        X+=W+R(k?-4:-10,k===2?46:14)*z}
+      return o});
+    glow=glow.filter(q=>q.k>1||!front.some(f=>q.x>f[0]-4&&q.x<f[1]+4&&q.b>f[2])); // fără lumină de la firmele acoperite
+    puff=el('canvas');puff.width=puff.height=128;const g=puff.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);for(let i=0;i<=8;i++)q.addColorStop(i/8,`rgba(150,205,186,${.5*(Math.cos(i/8*Math.PI)+1)})`);g.fillStyle=q;g.fillRect(0,0,128,128);
+    fog=Array.from({length:12},(_,i)=>({x:R(-.3,1),y:h-h*[.34,.19,.03][i%3]+R(-.05,.05)*h,w:Math.max(w,700)*R(.55,1),h:h*R(.13,.24),v:R(.004,.012)*(i%2?1:-1),a:R(.09,.19),k:i%3}));
+    cars=Array.from({length:w<700?5:9},(_,i)=>({x:R(0,w),y:h-h*R(.2,.5),v:R(.5,1.7)*(i%2?1:-1),c:i%2?J:'255,120,96',l:R(16,40)*z}));
+    rain=Array.from({length:Math.round(Math.min(130,w*h/7500))},()=>({x:R(0,w),y:R(0,h),l:R(14,46),v:R(9,19),a:R(.08,.3)}))};
+  const mist=(k,t)=>{for(const f of fog)if(f.k===k){const s=w+f.w,X=((f.x*w+t*f.v*w)%s+s)%s-f.w;x.globalAlpha=f.a*(.8+.2*Math.sin(t*.3+f.x*9));x.drawImage(puff,X,f.y-f.h/2,f.w,f.h)}x.globalAlpha=1};
+  const draw=(t,dt)=>{
+    x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.drawImage(planes[0],0,0,w,h);mist(0,t);
+    for(const r of cars){r.x+=r.v*dt;if(r.x>w+60)r.x=-50;if(r.x<-60)r.x=w+50;const s=Math.sign(r.v);for(let i=0;i<4;i++){x.fillStyle=`rgba(${r.c},${.6-i*.15})`;x.fillRect(r.x-s*i*r.l/4-(s>0?r.l/4:0),r.y,r.l/4,1.6)}}
+    x.drawImage(planes[1],0,0,w,h);mist(1,t);x.drawImage(planes[2],0,0,w,h);
+    for(const b of glow){const a=.13+.05*Math.sin(t*1.7+b.p)-(Math.sin(t*.9+b.p*3)>.97?.1:0),g=x.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);g.addColorStop(0,`rgba(${b.c},${a})`);g.addColorStop(1,`rgba(${b.c},0)`);x.fillStyle=g;x.fillRect(b.x-b.r,b.y-b.r,2*b.r,2*b.r)}
+    mist(2,t);
+    for(const r of rain){r.y+=r.v*dt;if(r.y>h){r.y=-r.l;r.x=R(0,w)}x.fillStyle=`rgba(140,211,203,${r.a})`;x.fillRect(r.x,r.y,1,r.l)}};
+  const step=n=>{id=requestAnimationFrame(step);if(last&&n-last<30)return;const dt=Math.min(4,(n-(last||n))/16.7);last=n;draw(n/1000,dt)};
+  const redo=()=>{if(on&&(innerWidth!==w||Math.abs(innerHeight-h)>120||zone().join()!==key)){size();draw(1,0)}};
+  addEventListener('resize',redo);document.fonts.ready.then(redo);
+  return v=>{if(v===on)return;on=v;clearTimeout(off);cancelAnimationFrame(id);
+    if(v){document.body.prepend(c);size();last=0;if(calm.matches)draw(1,0);else id=requestAnimationFrame(step);requestAnimationFrame(()=>c.style.opacity=1)}
+    else{c.style.opacity=0;if(!calm.matches)id=requestAnimationFrame(step);off=setTimeout(()=>{cancelAnimationFrame(id);c.remove()},750)}};
+})();
+// ── Scenele: pornesc odată cu stilul și întorc funcția care le oprește
+const scene={
+  osaka(){city(true);return()=>city(false)},
+  terminal(p){
+    const pre=el('pre'),all=['$ whoami','other things','','$ ls','apps/         games/','consulting/   infrastructure/','devices/','','$ make','building things...','','$ date --site','soon'].join('\n');p.append(pre);let i=0,id;
+    if(calm.matches){pre.textContent=all+'\n\n$ █';return()=>{}}
+    const tx=document.createTextNode('');pre.append(tx,el('span','cur','█'));
+    const type=()=>{ // comenzile se tastează, răspunsurile apar dintr-odată
+      if(i>=all.length){tx.data=all+'\n\n$ ';return}
+      const cmd=all[all.lastIndexOf('\n',i-1)+1]==='$',line=all.slice(i).split('\n')[0];
+      i+=cmd?1:line.length+1;tx.data=all.slice(0,i);id=setTimeout(type,cmd?70+Math.random()*60:260)};
+    id=setTimeout(type,500);return()=>clearTimeout(id)},
+  fox(p){
+    const bar=el('div','fbar'),st=el('div','fst');bar.setAttribute('aria-hidden',true);st.setAttribute('aria-hidden',true);
+    for(const m of['File','Edit','Database','Record','Program','Window']){const s=el('span');s.append(el('b',0,m[0]),m.slice(1));bar.append(s)}
+    for(const m of['Command','THINGS','Rec: 1/2'])st.append(el('span',0,m));document.body.append(bar,st);
+    const win=(t,c)=>{const d=el('div','fw '+c);d.append(el('div','ft',t));p.append(d);return d};
+    const g=el('div','fg');for(const c of['Name','For','Status','Apps','weekdays','soon','Games','weekend','soon'])g.append(el('span',0,c));win('THINGS','fb').append(g);
+    const q=el('pre',0,'USE things\nBROWSE\n');q.append(el('span','cur','▂'));win('Command','fc').append(q);
+    let r=0;const row=()=>{[...g.children].forEach((s,i)=>s.classList.toggle('on',(i/3|0)===r+1));st.lastChild.textContent=`Rec: ${r+1}/2`};row();
+    const id=calm.matches?0:setInterval(()=>{r^=1;row()},1600);
+    return()=>{clearInterval(id);bar.remove();st.remove()}},
+};
+let leave,shown='';
+const stage=s=>{if(s===shown)return;leave?.();leave=null;shown=s;const p=document.getElementById('panou');p.replaceChildren();document.body.dataset.stil=s;if(s)leave=scene[s](p)};
 let turn=0;
 // „o” se apasă, „+” face un sfert de tură
 const press=()=>{
   if(calm.matches)return;
+  halt();if(shown)return signature[shown]();
   p.style.transform=`rotate(${turn+=90}deg)`;
   o.animate([{transform:'scale(1)'},{transform:'scale(.83)',offset:.3},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
 };
@@ -99,9 +243,10 @@ const fade=()=>{
 // o mișcare la deschidere, apoi una din când în când, la 5–14 secunde după ultima
 let timer;
 const next=ms=>{clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)press();next(5000+Math.random()*9000)},ms)};
+stage(palettes[n].s||'');
 next(900);
 document.getElementById('mark').addEventListener('click',()=>{
-  n=(n+1)%palettes.length;fade();press();next(5000+Math.random()*9000);
+  n=(n+1)%palettes.length;fade();stage(palettes[n].s||'');press();next(5000+Math.random()*9000);
   try{localStorage.setItem('paleta',n)}catch{}
 });
 }
